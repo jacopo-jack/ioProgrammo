@@ -1,0 +1,547 @@
+<html><head><title>Creating JavaScript Components</title></head>
+<body bgcolor="#FFFFFF">
+<a href="1_intro.htm">[Previous]</a> <a href="4_javabe.htm">[Next]</a> <a href="contents.htm">[TOC]</a> <a href="9_jsbref.htm">[Index]</a>
+<HR>
+<A NAME="1001595">
+<P></A><center><H1>Chapter 2<br><A NAME="1005523">
+Creating JavaScript Components</H1>
+</A></center>
+
+<A NAME="Introduction to JavaScript Components"></A>
+<A NAME="1005553">
+<H2> Introduction to JavaScript Components</H2>
+</A>
+<A NAME="1005592">
+Visual JavaScript lets you use components from several different sources to build your Visual JavaScript applications. One of those sources is JavaScript. Visual JavaScript, supports the creation of special, SGML-based text files, called JavaScript Bean (JSB) files, each of which define the properties, events, and methods for a component, and that encapsulate the JavaScript constructor function necessary to create and reuse a JavaScript component, and to display its properties, events, and methods in the Visual JavaScript inspector.<P></A>
+<A NAME="1007783">
+The JSB file structure is modeled on the Java BeanInfo class for Java components. Each JSB file describes the properties, events, methods of a single component. It also describes one or more listener interfaces, which are used to process events, especially when the events are managed by other objects. Finally, each JSB file also contains a constructor function, which creates the component and defines its behavior at run time.<P></A>
+<A NAME="1007804">
+After you create a JSB file, you install the component on the Visual JavaScript palette for use. If a component uses other files for support (such as JavaScript files or Java classes), then before you can install it on the palette, you must package the component into a JAR file, and install the JAR to the palette. Once a JavaScript component is installed on the palette you can use it without being concerned about its source (you can always examine the source for the component by choosing View |Source from the Visual JavaScript menu.<P></A>
+<A NAME="1007766">
+You can develop client-side and server-side JavaScript components, and you can develop components that can run on either the client or server, or that run on both the client and server as needed. You can also develop components that make use of external Java objects to handle events. This document describes how to create these JavaScript components, and how to deploy them on the Visual JavaScript palette so you can use them to build applications for your end users.<P></A>
+
+<A NAME="Head2;"></A>
+<A NAME="1007836">
+<H3> Requirements for Creating JavaScript Components</H3>
+</A>
+
+<A NAME="1013157">
+To create JavaScript components you should be familiar with Visual JavaScript, the JavaScript language, and the general principles of object-based programming. In particular, you should know how to use Visual JavaScript to create applications, and you should understand the types of connections used by Visual JavaScript. If you plan to create server-side components, you should also be familiar with server-side JavaScript and LiveWire.<P></A>
+<A NAME="1007894">
+To create JavaScript components, you must have a text editor, and Visual JavaScript PR2 installed on your machine. If you create multifile components, you also need a JAR packager. To test client-side components, you must also have Netscape Navigator 3.02 or Netscape Communicator 4.01. To test server-side components, you must have Netscape Enterprise Server 2.0 or 3.0.<P></A>
+<blockquote><b>NOTE: </b><a name="1013187">
+Visual JavaScript PR2 ships with the Acadia JavaScriptBean Builder which you can also 
+use to create JS components. The Acadia JavaScriptBean Builder is not described in this 
+document, but it and its supporting documentation is delivered as part of the CDK.
+</blockquote>
+</a>
+
+<A NAME="Understanding JavaScript Components"></A>
+<A NAME="1005627">
+<H2> Understanding JavaScript Components</H2>
+</A>
+<A NAME="1007866">
+In JavaScript, components are implemented as custom JavaScript objects. In JavaScript you can define an object and its properties and methods using a <I>constructor function</I>, and then create instances of the object with the <I>new</I> operator. For example, the following script fragment defines the my_person_obj, and then creates two instances of the my_person_obj object:<P></A>
+<A NAME="1007957">
+<PRE>function print_person() {<br>&nbsp;&nbsp;&nbsp;// The "this.name" notation in the next line references the "name"<br>&nbsp;&nbsp;&nbsp;//property of the object this method was called from<br>&nbsp;&nbsp;&nbsp;document.write(this.name + " is " + this.age + " years old")<br>}<br>function my_person_obj(name, age) {<br>&nbsp;&nbsp;&nbsp;this.name = name // Set the "name" property<br>&nbsp;&nbsp;&nbsp;this.age = age // Set the "age" property <br>&nbsp;&nbsp;&nbsp;this.print = print_person // Specify the "print_person" method<br>} <br>person1 = new my_person_obj("Walter", 54)<br>person2 = new my_person_obj("Betty", 35)</PRE></A><A NAME="1007955">
+Once you instantiate a custom object, you can access its properties and methods using the same notation you use for built-in JavaScript objects, such as <I>document</I> and <I>window</I>. For example:<P></A>
+<A NAME="1008078">
+<PRE>person1_age = person1.age  // read a value from a property<br>person2.name = person2_name  // set a property value<br>person1.print()  // call a method</PRE></A><A NAME="1013197">
+JavaScript is, however, an instance-based object model. Unlike Java, JavaScript does not have classes, inheritance, or a built-in component model. Visual JavaScript, however, provides the JSB files as a mechanism for creating a custom JavaScript component once, packaging it, and installing it on a Visual JavaScript palette where you can use it in any Visual JavaScript application merely by dragging it to the application and optionally setting its property values in the inspector.<P></A>
+<A NAME="1008102">
+A JSB file is an SGML-based text file that formalizes the definition of a custom JavaScript object so that it can be used in different applications without requiring you to recreate it over and over again. The JSB file defines the properties, events, and methods for a component, and encapsulates the JavaScript constructor function necessary to create a JavaScript component.<P></A>
+<A NAME="1008124">
+As previously noted, the JSB file structure is modeled on the Java BeanInfo class for Java components. If you know and understand the BeanInfo class, then you already know much about the JSB file structure. A JSB file also contains additional information, specific to Visual JavaScript, that is not in a BeanInfo.<P></A>
+<A NAME="1008132">
+For example, the following text illustrates how the JavaScript my_person_obj describes above might partially appear in a JSB file:<P></A>
+<A NAME="1008136">
+<PRE>&lt;JSB&gt;<br>&nbsp;&nbsp;&nbsp;&lt;JSB_DESCRIPTOR NAME="my_person_obj"&gt;<br>&nbsp;&nbsp;&nbsp;&lt;JSB_PROPERTY NAME="name" TYPE="string"&gt;<br>&nbsp;&nbsp;&nbsp;&lt;JSB_PROPERTY NAME="age" TYPE="string"&gt;<br>&nbsp;&nbsp;&nbsp;&lt;JSB_METHOD NAME="print" TYPE="void"&gt; &lt;/JSB_METHOD&gt;<br>&nbsp;&nbsp;&nbsp;&lt;JSB_CONSTRUCTOR&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;function print_person() {<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;document.write(this.name + " is " + this.age + " years old")<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;function my_person_obj(params) {<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.name = params.name      // Set the "name" property<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.age = params.age        // Set the "age" property<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.print = print_person    // Set the "print_person" method<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}<br>&nbsp;&nbsp;&nbsp;&lt;/JSB_CONSTRUCTOR&gt;<br>&lt;/JSB&gt;</PRE></A><A NAME="1008131">
+As this example illustrates, a JSB file describes a single component in terms of its properties, and methods. The JSB file also contains a constructor function, which is the JavaScript source of the component.<P></A>
+<blockquote><b>NOTE: </b><a name="1008363">
+The my_person_obj does not have any events associated with it, but if it did, they would 
+also be described in the JSB file with &lt;JSB_EVENT&gt; tags. For each event there would 
+also be a corresponding listener interface (&lt;JSB_LISTENER&gt;). Listener interfaces 
+process events, especially when those events are managed by other objects.
+</blockquote>
+</a>
+
+<A NAME="Creating a JavaScript Component"></A>
+<A NAME="1008364">
+<H2> Creating a JavaScript Component</H2>
+</A>
+<A NAME="1008365">
+Creating a JavaScript component for Visual JavaScript is an iterative, three-step process:<P></A>
+<ol>
+<p>
+<a name="1005642">
+<li>Create a JSB file for the component.
+</a>
+
+<p>
+<a name="1013260">
+<li>Package the JSB file into a JAR file. Note that this step is only required for multifile components, such as those that use supporting JavaScript functions or Java classes located in other files.
+</a>
+
+<p>
+<a name="1013261">
+<li>Load the component into Visual JavaScript and test it.You install components into Visual JavaScript using Tools | Install to Palette | JavaScript Component.
+</a>
+
+</ol>
+
+<A NAME="Head2;"></A>
+<A NAME="1013262">
+<H3> Creating a JSB File for a Component</H3>
+</A>
+
+<A NAME="1007927">
+To define a reusable JavaScript component for Visual JavaScript, you must create a JSB file that defines the component's properties, events, methods, constructor function, and listener interfaces. You can create a JSB file using any text editor.<P></A>
+<blockquote><b>NOTE: </b><a name="1013248">
+In Visual JavaScript PR2 you can also use Acadia JavaScriptBean Builder to create 
+JavaScript components.
+</blockquote>
+</a>
+<A NAME="1008417">
+A JSB file consists of text tags that encapsulate a single component definition. The file format is plain text that can be parsed according to SGML rules. Tags are enclosed in angle brackets, and can be nested as appropriate. A component definition in a JSB file is enclosed by a &lt;JSB&gt; and &lt;/JSB&gt; tag pair. Within this pair, are embedded tags that define meta information for the component. For example, all components defined in a JSB file have tags that define:<P></A>
+<ul><P>
+<A NAME="1008418">
+<LI>Properties for the object. Depending on the component, some properties can be queried and set directly. Others require Get and Set methods. Properties are defined in a JSB file using property descriptors.</LI>
+</A><P>
+<A NAME="1008419">
+<LI>Methods for the object, and parameters for the method. Methods are defined in a JSB file using method descriptors.</LI>
+</A><P>
+<A NAME="1008420">
+<LI>Events to which scripts can be assigned, and which are evaluated by JavaScript when the trigger condition occurs. Events are defined in a JSB file using event set descriptors</LI>
+</A><P>
+<A NAME="1008421">
+<LI>Listener interfaces, which are used to process events. There is typically one listener interface for each event.</LI>
+</A><P>
+<A NAME="1008422">
+<LI>A constructor, that initializes the component and contains the actual code for the component's methods and events.</LI>
+</A></ul><A NAME="1013408">
+Typically, a skeleton JSB file looks like this:<P></A>
+<A NAME="1013409">
+<PRE>&lt;JSB&gt;<br>&nbsp;&nbsp;&nbsp;&lt;JSB_DESCRIPTOR ...&gt;<br>&nbsp;&nbsp;&nbsp;&lt;JSB_PROPERTY ...&gt;<br>&nbsp;&nbsp;&nbsp;...<br>&nbsp;&nbsp;&nbsp;&lt;JSB_EVENT ...&gt;<br>&nbsp;&nbsp;&nbsp;...<br>&nbsp;&nbsp;&nbsp;&lt;JSB_METHOD ...&gt;<br>&nbsp;&nbsp;&nbsp;...<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;JSB_PARAMETER&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;...<br>&nbsp;&nbsp;&nbsp;&lt;/JSB_METHOD&gt;<br>&nbsp;&nbsp;&nbsp;...<br>&nbsp;&nbsp;&nbsp;&lt;JSB_CONSTRUCTOR ...&gt; &lt;/JSB_CONSTRUCTOR&gt;<br>&lt;/JSB&gt;</PRE></A><A NAME="1008425">
+Depending on a component's event definitions, the JSB file usually also contains interface definitions that enable handling a component's events through an external object, such as another Java component. Interface definitions follow a component's definition. Each interface definition is placed within &lt;JSB_LISTENER&gt; and<br>&lt;/JSB_LISTENER&gt; tags:<P></A>
+<A NAME="1008426">
+<PRE>...<br>&lt;/JSB&gt;<br><br>&lt;JSB_LISTENER ...&gt; &lt;/JSB_LISTENER&gt;<br>...</PRE></A><A NAME="1008459">
+For example, here is the contents of the MailToLink JSB file. This is a very simple JavaScript component. For more examples, look at the JSB files provided as part of the CDK.<P></A>
+<A NAME="1008460">
+<PRE>&lt;JSB&gt;</PRE></A><A NAME="1008532">
+<PRE>&lt;JSB_DESCRIPTOR NAME="netscape.sample.MailToLink" ENV="client"<br>&nbsp;&nbsp;&nbsp;DISPLAYNAME="MailTo Link"<br>&nbsp;&nbsp;&nbsp;SHORTDESCRIPTION="E-mail Hyperlink"&gt;</PRE></A><A NAME="1008533">
+<PRE>&lt;JSB_PROPERTY NAME="to" PROPTYPE="JS" TYPE="string"<br>&nbsp;&nbsp;&nbsp;DISPLAYNAME="addressee (to)"<br>&nbsp;&nbsp;&nbsp;SHORTDESCRIPTION="Comma-separated list of addressees"&gt;</PRE></A><A NAME="1008538">
+<PRE>&lt;JSB_PROPERTY NAME="cc" PROPTYPE="JS" TYPE="string"<br>&nbsp;&nbsp;&nbsp;DISPLAYNAME="copies (cc)"<br>&nbsp;&nbsp;&nbsp;SHORTDESCRIPTION="Comma-separated list of addressees"&gt;</PRE></A><A NAME="1008550">
+<PRE>&lt;JSB_PROPERTY NAME="bcc" PROPTYPE="JS" TYPE="string"<br>&nbsp;&nbsp;&nbsp;DISPLAYNAME="blind copies(bcc)"<br>&nbsp;&nbsp;&nbsp;SHORTDESCRIPTION="Comma-separated list of invisible addressees"&gt;</PRE></A><A NAME="1008556">
+<PRE>&lt;JSB_PROPERTY NAME="subject" PROPTYPE="JS" TYPE="string"<br>&nbsp;&nbsp;&nbsp;DISPLAYNAME="Subject"<br>&nbsp;&nbsp;&nbsp;SHORTDESCRIPTION="Subject of message"&gt;</PRE></A><A NAME="1008570">
+<PRE>&lt;JSB_PROPERTY NAME="text" PROPTYPE="JS" TYPE="string"<br>&nbsp;&nbsp;&nbsp;DISPLAYNAME="Link text"<br>&nbsp;&nbsp;&nbsp;SHORTDESCRIPTION="Text displayed in link"&gt;</PRE></A><A NAME="1008590">
+<PRE>&lt;JSB_EVENT NAME="onclick" EVENTMODEL="HTML"<br>&nbsp;&nbsp;&nbsp;LISTENERTYPE="onClickListener"<br>&nbsp;&nbsp;&nbsp;LISTENERMETHODS="onClick"&gt;</PRE></A><A NAME="1008470">
+<PRE>&lt;JSB_METHOD NAME="onclick"&gt; &lt;/JSB_METHOD&gt;</PRE></A><A NAME="1008471">
+<PRE>&lt;JSB_CONSTRUCTOR&gt;<br>&nbsp;&nbsp;&nbsp;function netscape_peas_MailToLink(params) {<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;str = "&lt;A HREF='mailto:" + params.to + "?subject=" +<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;params.subject + "&amp;cc=" + params.cc + "&amp;bcc=" +<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;params.bcc + "' ONCLICK ='" + params.onclick + "'&gt;" +<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;params.text + "&lt;/A&gt;"<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;document.write(str)<br>&nbsp;&nbsp;&nbsp;}<br>&lt;/JSB_CONSTRUCTOR&gt;</PRE></A><A NAME="1008473">
+<PRE>&lt;/JSB&gt;</PRE></A><A NAME="1008625">
+<PRE>&lt;JSB_LISTENER NAME="onClickListener"<br>&nbsp;&nbsp;&nbsp;&lt;JSB_METHOD NAME="onClick" TYPE="java.lang.Void"<br>&lt;/JSB_LISTENER&gt;</PRE></A><A NAME="1008651">
+For a complete description of the structure of a JSB file and a reference to the tags in can contain, see <a href="9_jsbref.htm#1005523">"JSB File Structure Reference"</a>.<P></A>
+
+<A NAME="Head3;"></A>
+<A NAME="1009154">
+<H4> Creating Properties for a Component</H4>
+</A>
+
+<A NAME="1009475">
+A JavaScript component can have zero or more public properties. A property is essentially a public data member of the component. Creating a property is a two-step process:<P></A>
+<ol>
+<p>
+<a name="1011801">
+<li>Add a &lt;JSB_PROPERTY&gt; tag to the JSB file. The tag that defines the name, property type, and data type of the property.
+</a>
+
+<p>
+<a name="1011805">
+<li>Assign the property to the component object in the constructor function. Often, the constructor also uses the property in some manner at run time.
+</a>
+
+</ol>
+<A NAME="1011802">
+Properties are defined in a JSB file using the &lt;JSB_PROPERTY&gt; tag. At a minimum, a property definition has the following attributes:<P></A>
+<ul><P>
+<A NAME="1009536">
+<LI>NAME, which specifies a unique name for the property in this component.</LI>
+</A><P>
+<A NAME="1009540">
+<LI>PROPTYPE, which specifies how a property's value is bound.</LI>
+</A><P>
+<A NAME="1009541">
+<LI>TYPE, which indicates the data type of the property. This can be a JavaScript data type, or a fully-qualified Java class.</LI>
+</A></ul><A NAME="1011873">
+For a full description of the &lt;JSB_PROPERTY&gt; tag and its attributes, see <a href="9_jsbref.htm#1007885">"&lt;JSB_PROPERTY&gt;"</a>.<P></A>
+<A NAME="1009542">
+After you define a property in a property tag, you must assign it to the component object in the constructor function for the component. If you expect other components will access the object's properties at run time, you can also, optionally, initialize the property values in the constructor. If you do not, you should initialize them in the Visual JavaScript inspector. The constructor function is wrapped by the &lt;JSB_CONSTRUCTOR&gt; tag. For information about creating a constructor function, see <a href="3_jscomp.htm#1009259">"Defining a Constructor Function"</a>.<P></A>
+<A NAME="1009535">
+Depending on how a property is declared in a JSB file, it can be accessed by other components on a page in one of two ways:<P></A>
+<ul><P>
+<A NAME="1009504">
+<LI>Directly, using the syntax &lt;objectid&gt;.&lt;property name&gt;. This is the default access method.</LI>
+</A><P>
+<A NAME="1009506">
+<LI>Indirectly, through Get and Set methods that you specify with the READMETHOD and WRITEMETHOD attributes, respectively. If specified, you must also create matching method definitions using &lt;JSB_METHOD&gt; tags.</LI>
+</A></ul><A NAME="1009477">
+For example, Visual JavaScript accesses a component property when a property connection is made from one component to another. In this case, the property on the target component is set using a write method, if one exists, or the syntax &lt;object id&gt;.&lt;property name&gt; = XXXX if a write method is not specified.<P></A>
+<A NAME="1009548">
+Assigning values for some properties only makes sense at run time. For example, the property that stores the current row number in a table, cannot be set at design time when a table is not being accessed. To designate a property that is set only at run time, specify the ISRUNTIME attribute when defining the property.<P></A>
+<A NAME="1009442">
+Visual JavaScript uses property definitions to construct an instance of a component. For example, if a component is defined with three properties named prop_a, prop_b, and prop_c, then Visual JavaScript automatically generates the following script for the component: <P></A>
+<A NAME="1009443">
+<PRE>var params = new JSObject()<br>params.prop_a = "value user entered for a"<br>params.prop_b = "value user entered for b"<br>params.prop_c = "value user entered for c"<br>params.id = "MyComp1"<br>MyComp1 = new com_xxx_MyComp( params )</PRE></A><A NAME="Head4;"></A>
+<A NAME="1012232">
+<H5> Creating Properties With Read/Write Methods </H5>
+</A>
+
+<A NAME="1012233">
+JavaScript component properties are read and written using the standard JavaScript "dot" notation syntax:<P></A>
+<A NAME="1012234">
+<PRE>some_variable = my_obj.property<br>my_obj.property = some_other_variable</PRE></A><A NAME="1012236">
+There are times, however, when it would be better to set a property set through a method call rather than directly. This can be accomplished by defining a write-method for the property. In other situations, you might want to have a property's value read through a method call rather than directly. For example, this would be useful when the property value is calculated based upon other inputs, or when it is a constantly changing value outside the control of the component, such as a cursor position. In these cases, a read-method can be defined for the property, so that the property value can be correctly calculated and returned. You might also prefer to use read and write methods to trigger an event when a property's value changes.<P></A>
+<A NAME="1012242">
+Defining a read or write method for a property is a two-step process: <P></A>
+<ol>
+<p>
+<a name="1012317">
+<li>Add a READMETHOD or WRITEMETHOD attribute to the property's &lt;JSB_PROPERTY&gt; tag.
+</a>
+
+<p>
+<a name="1012244">
+<li>Create the named read or write methods.
+</a>
+
+</ol>
+<A NAME="1012245">
+The READMETHOD and WRITEMETHOD attributes should be set to the name of the methods which implement the read and/or write-methods for the property. <P></A>
+<A NAME="1012246">
+For example, here is a definition for a "msg" property, which contains a WRITEMETHOD attribute: <P></A>
+<A NAME="1012247">
+<PRE>&lt;JSB_PROPERTY NAME="msg" TYPE="java.lang.String"<br>&nbsp;&nbsp;&nbsp;PROPTYPE="JS"<br>WRITEMETHOD="setMsg"<br>ISBOUND<br>DISPLAYNAME="Message"<br>SHORTDESCRIPTION="Text message to scroll in status bar"&gt;</PRE></A><A NAME="1012253">
+The read and write methods are themselves defined using the &lt;JSB_METHOD&gt; tags as illustrated above. The signatures of the functions should adhere to the following pattern, assuming the property type is java.lang.XXX: <P></A>
+<A NAME="1012255">
+<PRE>READMETHOD: java.lang.XXX &lt;read-method&gt;()</PRE></A><A NAME="1012256">
+<PRE>WRITEMETHOD: java.lang.Void &lt;write-method&gt;(java.lang.XXX)</PRE></A><A NAME="1012257">
+Read methods must always be prefaced with "get" and write methods must always be prefaced with "set". For example<P></A>
+<A NAME="1012499">
+<PRE>getMsg()<br>setMsg()</PRE></A><A NAME="Head4;"></A>
+<A NAME="1012571">
+<H5> Making a Property the Source of a Property Connection</H5>
+</A>
+
+<A NAME="1012572">
+Allow a property to become the source of a property connection is a two-step process: <P></A>
+<ol>
+<p>
+<a name="1012573">
+<li>Mark the property as a bound property 
+</a>
+
+<p>
+<a name="1012574">
+<li>Create and fire an onChange event whenever the property value should be propagated 
+</a>
+
+</ol>
+<A NAME="1012576">
+When a property is marked bound, it means that the value of that property may be bound to the property of another component. It is an indication that an onChange event will be fired whenever the value of the property has changed or needs to be propagated. <P></A>
+<A NAME="1012578">
+To mark a property as bound, add the ISBOUND attribute to the property's &lt;JSB_PROPERTY&gt; tag. For example:<P></A>
+<A NAME="1012580">
+<PRE>&lt;JSB_PROPERTY NAME="msg" TYPE="java.lang.String"<br>PROPTYPE="JS" <br>WRITEMETHOD="setMsg"<br>ISBOUND<br>DISPLAYNAME="Message" <br>SHORTDESCRIPTION="Text message to scroll in status bar"&gt; </PRE></A><A NAME="1012885">
+Whenever the value for a bound property changes, the component must call an onChange event, defined as follows: <P></A>
+<A NAME="1012886">
+<PRE>&lt;JSB&gt;</PRE></A><A NAME="1012887">
+<PRE>...</PRE></A><A NAME="1012888">
+<PRE>&lt;JSB_EVENT NAME="onChange" EVENTMODEL="JS"<br>&nbsp;&nbsp;&nbsp;LISTENERTYPE="onChangeListener"<br>&nbsp;&nbsp;&nbsp;LISTENERMETHODS="onChange"&gt;</PRE></A><A NAME="1012882">
+<PRE>...</PRE></A><A NAME="1012899">
+<PRE>&lt;/JSB&gt;<br>&lt;JSB_LISTENER NAME="onChangeListener"&gt;<br>&nbsp;&nbsp;&nbsp;&lt;JSB_METHOD NAME="onChange" TYPE="java.lang.Void"&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;JSB_PARAMETER NAME="propertyName" TYPE="java.lang.String"&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;JSB_PARAMETER NAME="oldValue" TYPE="java.lang.String"&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;JSB_PARAMETER NAME="newValue" TYPE="java.lang.String"&gt;&lt;<br>&nbsp;&nbsp;&nbsp;&lt;/JSB_METHOD&gt;<br>&lt;/JSB_LISTENER&gt;</PRE></A><A NAME="1012599">
+As this code illustrates, the onChange event method takes three parameters:<P></A>
+<ol>
+<p>
+<a name="1012955">
+<li>The name of the property whose value is being propagated 
+</a>
+
+<p>
+<a name="1012601">
+<li>The old value of the property 
+</a>
+
+<p>
+<a name="1012602">
+<li>The new value of the property 
+</a>
+
+</ol>
+
+<A NAME="Head3;"></A>
+<A NAME="1012566">
+<H4> Creating Methods for a Component</H4>
+</A>
+
+<A NAME="1009870">
+A JavaScript component can have zero or more public methods. Methods provide a way for other components to modify or control the behavior of the component through a defined interface. Methods are defined in &lt;JSB_METHOD&gt; tags, and implemented in the &lt;JSB_CONSTRUCTOR&gt;.<P></A>
+<A NAME="1011892">
+Adding a method to a component is a two-step process<P></A>
+<ol>
+<p>
+<a name="1011893">
+<li>Create the method definition using the &lt;JSB_METHOD&gt; tag. If the method takes parameters, embed each parameter definition in the method definition using &lt;JSB_PARAMETER&gt; tags.
+</a>
+
+<p>
+<a name="1013337">
+<li>Script the method function, and assign the function as a property in the component's constructor.
+</a>
+
+</ol>
+<A NAME="1012016">
+A method definition must specify the method name. If a method returns a value, the method definition must specify the data type of the return value using the TYPE attribute. A method that takes parameters also contains embedded parameter definitions. For example, here is a method definition for a method that returns a value, and takes three parameters:<P></A>
+<A NAME="1012023">
+<PRE>&lt;JSB_METHOD NAME="directionChange" TYPE="java.lang.String"&gt;<br>&nbsp;&nbsp;&nbsp;&lt;JSB_PARAMETER NAME="propertyName" TYPE="java.lang.String"&gt;<br>&nbsp;&nbsp;&nbsp;&lt;JSB_PARAMETER NAME="oldValue" TYPE="java.lang.String"&gt;<br>&nbsp;&nbsp;&nbsp;&lt;JSB_PARAMETER NAME="newValue" TYPE="java.lang.String"&gt;<br>&lt;/JSB_METHOD&gt;</PRE></A><A NAME="1011994">
+This method returns a Java string data type. Each of its parameters is also a Java string data type. Return values and parameters can be based on Java classes, as in this example,. or they can be JavaScript data types.<P></A>
+<A NAME="1012009">
+For a full description of the &lt;JSB_METHOD&gt; tag and its attributes, see <a href="9_jsbref.htm#1007933">"&lt;JSB_METHOD&gt; &lt;/JSB_METHOD&gt;"</a>. For a complete description of parameter tags, see <a href="9_jsbref.htm#1007970">"&lt;JSB_PARAMETER&gt;"</a>.<P></A>
+<A NAME="1011986">
+The method function is the actual JavaScript function that implements the named method. There are no restrictions on the name of the function, as long as it is uniquely named on the page. To avoid naming conflicts, it is strongly recommended that the name of the method function match the name of the component itself, with a unique prefix or suffix attached. The method's signature must match the signature defined by the corresponding &lt;JSB_METHOD&gt; tags.<P></A>
+<A NAME="1012043">
+The script between the JSB_CONSTRUCTOR tags must define all the functions, including the constructor function. The constructor function must assign the other functions to appropriate property. For example, a class that includes the methods "next" and "previous" would define JSB_METHOD tags for these functions, embedding parameter tags as necessary, and the constructor script would implement the methods as follows:<P></A>
+<A NAME="1012044">
+<PRE>&lt;JSB_CONSTRUCTOR&gt;</PRE></A><A NAME="1012045">
+<PRE>&nbsp;&nbsp;&nbsp;function com_xxx_MyComp_next() {<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//put code here<br>&nbsp;&nbsp;&nbsp;}</PRE></A><A NAME="1012046">
+<PRE>&nbsp;&nbsp;&nbsp;function com_xxx_MyComp_previous() {<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;//put code here<br>&nbsp;&nbsp;&nbsp;}  </PRE></A><A NAME="1012047">
+<PRE>&nbsp;&nbsp;&nbsp;function com_xxx_MyComp( params ) {<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.next = com_xxx_MyComp_next<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.previous = com_xxx_MyComp_previous<br>&nbsp;&nbsp;&nbsp;}  </PRE></A><A NAME="1012048">
+<PRE>&lt;/JSB_CONSTRUCTOR&gt; </PRE></A><A NAME="1011913">
+Methods have access to all of a component's properties defined in the JSB file.<P></A>
+<blockquote><b>NOTE: </b><a name="1009901">
+If the JSB file is actually a wrapper for a non-JavaScript component (e.g., a JavaBean 
+component), and not all of the component's actually properties are defined in the JSB 
+file, methods also have access to those "private" properties not exposed in the JSB file.
+</blockquote>
+</a>
+
+<A NAME="Head3;"></A>
+<A NAME="1009430">
+<H4> Creating Events for a Component</H4>
+</A>
+
+<A NAME="1013370">
+Properties and methods allow your component to interact with other components. Other components can read and write your properties and call your methods, but not the other way around.<P></A>
+<A NAME="1013377">
+You can, however, denote events and create events handlers for your components that can respond to specific application events. An event is something that happens in the application, often as the result of a user action, such as clicking a button. An event handler is a function (and corrresponding method definition) that is triggered when the event occurs, such as onClick.<P></A>
+<A NAME="1012058">
+Adding an event to a component is a three-step process: <P></A>
+<ul><P>
+<A NAME="1012059">
+<LI>Define the event and its listener interface </LI>
+</A><P>
+<A NAME="1012060">
+<LI>Define the event function that is called when the event is triggered.</LI>
+</A><P>
+<A NAME="1012061">
+<LI>Trigger the event function from your constructor and methods when appropriate </LI>
+</A></ul><A NAME="1012053">
+A JavaScript component can be defined as the source of zero or more events. An event is a component-defined trigger that can be used to initiate application activities. They are analogous to the JavaScript events produced by HTML objects, such as the onChange and onFocus events produced by text fields, but they represent component-specific conditions. Events are defined in a JSB file using the &lt;JSB_EVENT&gt; tag. Events must be defined with a unique NAME attribute. For a full description of the &lt;JSB_EVENT&gt; tag and its attributes, see <a href="9_jsbref.htm#1007948">"&lt;JSB_EVENT&gt;"</a>. For example:<P></A>
+<A NAME="1012203">
+<PRE>&lt;JSB_EVENT NAME="directionChange" EVENTMODEL="JS"<br>&nbsp;&nbsp;&nbsp;LISTENERTYPE="directionChangeListener"<br>&nbsp;&nbsp;&nbsp;LISTENERMETHODS="directionChange"&gt;</PRE></A><A NAME="1010788">
+Event definitions must also specify the EVENTMODEL attribute, which indicates to Visual JavaScript how it should connect components at run time in response to the triggering of the event. EVENTMODEL can be "JS" indicating a JavaScript event model where Visual JavaScript creates an event method on the fly, "AWT11" for events that use listener methods to connect components, or "HTML", as in the MailToLink example described earlier in this document. Components that define events that use the JavaBean event model interface, must also define listener methods using the &lt;JSB_LISTENER&gt; tag. To learn about defining the listener interface, see <a href="3_jscomp.htm#1012166">"Creating a Listener Interface for a Component"</a>.<P></A>
+<A NAME="1012162">
+If the EVENTMODEL is JS, then Visual JavaScript generates the function whenever the user makes a connection to that event, and it assigns the function to the object as a method. Multicasting is supported because the generated function can contain any number of resulting function calls. The component developer needs only call this function whenever the conditions exist that the event should be fired. For example, suppose a component defines an event called "onRowChange" that is triggered every time a row in a database table changes, which happens anytime a next() or previous() function is called. The constructor script might look like this: <P></A>
+<A NAME="1010804">
+<PRE>&lt;JSB_CONSTRUCTOR&gt;<br>&nbsp;&nbsp;&nbsp;function com_xxx_MyComp_next() {<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.onRowChange(0,0,0)<br>&nbsp;&nbsp;&nbsp;}<br>&nbsp;&nbsp;&nbsp;function com_xxx_MyComp_previous() {<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;. . .<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.onRowChange(0,0,0)<br>} <br>&nbsp;&nbsp;&nbsp;function com_xxx_MyComp( params ) {<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.next = com_xxx_MyComp_next<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;this.previous = com_xxx_MyComp_previous<br>&nbsp;&nbsp;&nbsp;}<br>&lt;/JSB_CONSTRUCTOR&gt;</PRE></A><blockquote><b>NOTE: </b><a name="1012217">
+Events allow a component to be the source for event and property connections. A 
+special event, named onChange, must be implemented for a component to be the source 
+for property connections, as this is the trigger that is used to indicate that a property 
+value has changed.
+</blockquote>
+</a>
+
+<A NAME="Head3;"></A>
+<A NAME="1012166">
+<H4> Creating a Listener Interface for a Component</H4>
+</A>
+
+<A NAME="1012167">
+One goal of Visual JavaScript is to allow the seamless interaction between Java Beans and JavaScript components. Java Beans have a very specific mechanism for the firing and receiving of events based around the concept of event producers and event listeners. To allow for the future integration of JavaScript and Java components, events produced by JavaScript components are defined using the same producer/listener concept.<P></A>
+<A NAME="1012168">
+In Java Beans, event propagation works as follow:<P></A>
+<ul><P>
+<A NAME="1012169">
+<LI>A source component that will trigger an event specifies a listener interface that defines the name and signature of the event method used to process the event.</LI>
+</A><P>
+<A NAME="1012170">
+<LI>A target component that should receive an event registers as an event listener with the source component that fires the event. It also implements the event method defined by the source component's listener interface. That event method processes the event.</LI>
+</A><P>
+<A NAME="1012171">
+<LI>When the source component fires the event, it calls its pre-defined event method on each of the registered listeners.</LI>
+</A></ul><A NAME="1012172">
+Because Java is a strongly-typed language, the compiler can detect whether a component has implemented the correct interface to be the listener for a particular event. JavaScript is dynamically typed, so it is up to Visual JavaScript to make certain that event producers and event listeners are properly matched. The information Visual JavaScript needs to do this is specified in the JSB in the form of &lt;JSB_EVENT&gt; and &lt;JSB_LISTENER&gt; tags. <P></A>
+<A NAME="1012173">
+For example, consider the following &lt;JSB_EVENT&gt; and &lt;JSB_LISTENER&gt; definitions.<P></A>
+<A NAME="1012174">
+<PRE>&lt;JSB&gt;</PRE></A><A NAME="1012175">
+<PRE>. . .</PRE></A><A NAME="1012176">
+<PRE>&lt;JSB_EVENT NAME="directionChange" EVENTMODEL="JS"<br>&nbsp;&nbsp;&nbsp;LISTENERTYPE="directionChangeListener"<br>&nbsp;&nbsp;&nbsp;LISTENERMETHODS="directionChange"&gt;</PRE></A><A NAME="1012177">
+<PRE>. . .</PRE></A><A NAME="1012178">
+<PRE>&lt;/JSB&gt;</PRE></A><A NAME="1012179">
+<PRE>&lt;JSB_LISTENER NAME="directionChangeListener"&gt;<br>&nbsp;&nbsp;&nbsp;&lt;JSB_METHOD NAME="directionChange" TYPE="java.lang.Void"&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;JSB_PARAMETER NAME="propertyName" TYPE="java.lang.String"&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;JSB_PARAMETER NAME="oldValue" TYPE="java.lang.String"&gt;<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&lt;JSB_PARAMETER NAME="newValue" TYPE="java.lang.String"&gt;<br>&nbsp;&nbsp;&nbsp;&lt;/JSB_METHOD&gt;<br>&lt;/JSB_LISTENER&gt;</PRE></A><A NAME="1012180">
+The &lt;JSB_EVENT&gt; tag defines the event name, listener interface name and event method name of the event that occurs. The &lt;JSB_LISTENER&gt; tag is used to define the listener interface itself. It specifies the name of the listener interfaces, and always surrounds one or more &lt;JSB_METHOD&gt; tags that define the event methods within the interface. For more information about defining methods, see <a href="3_jscomp.htm#1012566">"Creating Methods for a Component"</a>.<P></A>
+<A NAME="1012184">
+Note that the &lt;JSB_LISTENER&gt; tag is contained outside of the &lt;JSB&gt; tag, at the top level of the JSB file. &lt;JSB_LISTENER&gt; is the only tag that is placed outside the scope of the &lt;JSB&gt; tag. The reason for this is to make the definition more like a Java Bean, where the listener interface would normally be created in a file separate from the BeanInfo.<P></A>
+
+<A NAME="Head3;"></A>
+<A NAME="1009259">
+<H4> Defining a Constructor Function</H4>
+</A>
+
+<A NAME="1009260">
+A JavaScript constructor function creates a new JavaScript object, either in the client or server environment. The name of the constructor function for a JavaScript component is the same as the name of the component in the &lt;JSB_DESCRIPTOR&gt; tag, except that package names are separated by underscores instead of periods. For example, the MailToLink constructor function is named netscape_peas_MailToLink, because it is in the netscape.peas package.<P></A>
+<A NAME="1009314">
+By convention, a constructor function takes a single argument that is a JavaScript object with properties that correspond to the component's properties as specified in the JSB. For example, here is the constructor function for MailToLink, a client component that creates a hyperlink to pop up a mail composition window:<P></A>
+<A NAME="1009262">
+<PRE>function netscape_peas_MailToLink(params) {<br>&nbsp;&nbsp;&nbsp;str = "&lt;A HREF='mailto:" + params.to + "?subject=" +<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;params.subject + "&amp;cc=" + para "&amp;bcc=" +<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;params.bcc + "` ONCLICK ='" + params.onclick + "`&gt;" +<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;params.text + "&lt;/A&gt;<br>&nbsp;&nbsp;&nbsp;document.write(str)<br>}</PRE></A><A NAME="1009266">
+Visual JavaScript automatically embeds the constructor function within the &lt;SCRIPT&gt; or &lt;SERVER&gt; tags, depending on whether a component runs on the client or the server, respectively.<P></A>
+<A NAME="1013392">
+Normally, the constructor function gets the property values based on what the user enters in the VJS Inspector. You should always initialize the value of a component's properties in the constructor function to prevent errors if another object attempts to retrieve property values from your component and the property values are not already set. The constructor function is called when an instance of the component is placed on the page. Visual JavaScript sets the properties of each instance using the settings of the object passed as an argument to the constructor call, for example:<P></A>
+<A NAME="1009267">
+<PRE>_params_ = new Object();<br>_params_.to = "you@wherever.com";<br>_params_.subject = "Something Very Important";<br>_params_.cc = "foo@bar.com";<br>_params_.bcc = "";<br>_params_.onclick = "";<br>link1 = new netscape_peas_MailToLink(_params);</PRE></A><A NAME="1009274">
+This code is generated by Visual JavaScript.<P></A>
+<A NAME="1009275">
+A constructor function may return an object or not, depending on its purpose. The example MailToLink component creates a result string and writes out HTML. Constructor functions for other JavaScript components may return an object as well as t generating output.<P></A>
+
+<A NAME="Head2;"></A>
+<A NAME="1007933">
+<H3> Packaging the JSB file into a JAR file</H3>
+</A>
+
+<A NAME="1008794">
+You must create a JAR (Java archive) file for JavaScript components, only if they comprise more than one file. Otherwise, creating a JAR file for a component is optional. Putting a component and its supporting files, if any, in a JAR file enables Visual JavaScript to import them when the component is imported to the palette, and to deploy them when a project is deployed.<P></A>
+<A NAME="1008798">
+To create a JAR file, you need the Java Developer's Kit (JDK) version 1.1, which you can download from the Javasoft site. Ordinarily, at least one of the files you put into a JAR file must be a JavaBean as defined in the JDK 1.0.2 transitional bean specification. A JavaScript component is considered a JavaBean for purposes of JAR file construction.<P></A>
+<blockquote><b>NOTE: </b><a name="1008928">
+You can also include external JavaScript (.JS) files (both server-side and client-side) in a 
+JAR file.
+</blockquote>
+</a>
+<A NAME="1008939">
+To create the JAR file using the JAR packager in the JDK, follow these steps:<P></A>
+<ol>
+<p>
+<a name="1008803">
+<li>Create a temporary working directory. Copy the beans (.class and .jsb) and any related .class files to the working directory. 
+</a>
+
+<p>
+<a name="1008804">
+<li>Create subdirectories for your JSB and class files, if necessary. If the classes or JSBs are in packages, you must make subdirectories. Make the subdirectories relative to the working directory, and move the beans into them. For example, if a Java bean "Molecule.class" is in the package "sunw.demo.molecule", you should move Molecule.class to the subdirectory sunw/demo/molecule under your working directory. 
+</a>
+
+<p>
+<a name="1008807">
+<li>In the working directory, create a manifest file. This is an ASCII file listing all the files to be included in the archive. If you have one manifest for a directory, name the file "MANIFEST.MF" (all uppercase). If you have more than one, you can give them different names, and internally, they will be combined into a single manifest file named MANIFEST.MF. The first line in this file should contain this:
+</a>
+
+<A NAME="1008810">
+<PRE>&nbsp;&nbsp;&nbsp;Manifest-Version: 1.0</PRE></A></p><A NAME="1008974">
+If all the .class and/or .jsb files in the jar are beans, you don't need to make a manifest file.<P></A><p>
+<a name="1009025">
+<li>Create one entry in the manifest file for each JavaScript component in the archive. Each entry must have two lines. The first line gives the name of the class and the second indicates if the class is a Java Bean. Case is significant in these names. For example, here is the entry for the Molecule applet bean: 
+</a>
+
+<A NAME="1009026">
+<PRE>&nbsp;&nbsp;&nbsp;Name: sunw/demo/molecule/Molecule.class</PRE></A><A NAME="1009027">
+<PRE>&nbsp;&nbsp;&nbsp;Java-Bean: True</PRE></A><p>
+<a name="1008815">
+<li>Make sure the JDK1.1 bin directory is in your PATH so you can execute the "jar" command.
+</a>
+
+<p>
+<a name="1008956">
+<li>To create a JAR file, use the command:
+</a>
+
+<A NAME="1008816">
+<PRE>&nbsp;&nbsp;&nbsp;jar cfm jar-name manifest-name bean-name1 bean-name2...</PRE></A></p><A NAME="1008817">
+For example to create a JAR file called Avogadro.jar to hold the Molecule class, use the following command:<P></A><A NAME="1008818">
+<PRE>&nbsp;&nbsp;&nbsp;jar cfm Avogadro.jar MANIFEST.MF sunw/demo/molecule/Molecule.class</PRE></A></p><A NAME="1008996">
+If you did not need to create a manifest file in step 3, then the command to create a JAR file takes the form:<P></A><A NAME="1008997">
+<PRE>&nbsp;&nbsp;&nbsp;jar cfm jar-name bean-name..</PRE></A></ol>
+<A NAME="1009000">
+If this command executes successfully, you should now have a JAR file containing your JavaScript components. You can use the JAR file to import the components into a Visual JavaScript palette for testing and use.<P></A>
+<A NAME="1009001">
+To examine the contents of a JAR file, you can execute the following command:<P></A>
+<A NAME="1008820">
+<PRE>&nbsp;&nbsp;&nbsp;jar tf jar-name</PRE></A>
+<A NAME="Head2;"></A>
+<A NAME="1007935">
+<H3> Loading and Testing a Component</H3>
+</A>
+
+<A NAME="1007937">
+Once you package a JavaScript component into a JAR file, you can easily load the component into a Visual JavaScript palette for testing, debugging, and use:<P></A>
+<ol>
+<p>
+<a name="1009037">
+<li>Select or create the Visual JavaScript palette into which to load the component.
+</a>
+
+<p>
+<a name="1009038">
+<li>Choose Tools | Install to Palette | New.
+</a>
+
+<p>
+<a name="1009039">
+<li>Select the JAR file containing your component in the file selector.
+</a>
+
+</ol>
+<A NAME="1009065">
+Your component should now appear as an icon on the palette, where you can test and debug it. Typically, you will fix and refine your component a number of times before you consider it ready for production use. While you can make changes to the original JSB file, repackage it into a new JAR file, and load the new version of the component into Visual JavaScript, you can also avoid repackaging and reloading by following these steps:<P></A>
+<ol>
+<p>
+<a name="1009081">
+<li>Locate your JSB file under the Visual JavaScript install directory. It is located in a sub-directory tree named after the component's package name, off the install directory. For example, if your component exists in the acme.components package, the component's JSB will be located in the directory &lt;INSTALLROOT&gt;/acme/components.
+</a>
+
+<p>
+<a name="1009139">
+<li>Edit the JSB file directly under the Visual JavaScript install directory.
+</a>
+
+<p>
+<a name="1009085">
+<li>Restart Visual JavaScript after each revision.
+</a>
+
+</ol>
+
+<A NAME="JavaScript Component Examples"></A>
+<A NAME="1009067">
+<H2> JavaScript Component Examples</H2>
+</A>
+<A NAME="1005651">
+Visual JavaScript contains ready-made JavaScript components that you can study and use. The JSB files for the JavaScript components packaged with Visual JavaScript are included in the CDK.<P></A>
+
+<P><HR>
+<a href="1_intro.htm">[Previous]</a> <a href="4_javabe.htm">[Next]</a> <a href="contents.htm">[TOC]</a> <a href="9_jsbref.htm">[Index]</a>
+<P ALIGN=right>
+
+<FONT SIZE=-2><I>Last Updated:  07/08/97  10:46:14
+</I></FONT>
+
+<HR SIZE=4>
+
+<P> <CENTER> Copyright © 1997 
+<A HREF="http://home.netscape.com/misc/contact_info.html"
+TARGET=_top>Netscape Communications Corporation</A></FONT>
+</CENTER>
+<P>
+<P>
+</BODY>
+</HTML>
+
+

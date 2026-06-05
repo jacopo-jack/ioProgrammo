@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JAR Sample Files</title>
+    <script src="https://cjrtnc.leaningtech.com/4.3/loader.js"></script>    
+    <style>
+        body {
+            background-color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.5;
+            color: #333333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h2 {
+            text-align: center;
+            color: #111111;
+            margin-top: 20px;
+        }
+        ul {
+            padding-left: 20px;
+        }
+        a {
+            text-decoration: none;
+            color: #0066cc;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .note {
+            font-size: 0.85rem;
+            color: #666666;
+            font-style: italic;
+        }
+        table {
+            border: 1px solid #cccccc;
+            border-collapse: collapse;
+            margin: 20px 0;
+            width: 100%;
+        }
+        td {
+            padding: 15px;
+            background-color: #f9f9f9;
+        }
+        img {
+            float: left;
+            margin: 0 15px 15px 0;
+            border: 1px solid #dddddd;
+        }
+        .clear {
+            clear: left;
+            margin-bottom: 20px;
+        }
+        hr {
+            border: 0;
+            border-top: 1px solid #dddddd;
+            margin: 25px 0;
+        }
+        code {
+            font-family: "Courier New", Courier, monospace;
+            background-color: #f4f4f4;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        #showText1{
+         width: 600px;
+         height: 100px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>JAR Sample Files</h2>
+
+<p>The Show Text JAR file is built from the following source files:</p>
+<ul>
+    <li><a href="ShowText.java">ShowText.java</a></li>
+    <li><a href="ShowTextBeanInfo.java">ShowTextBeanInfo.html</a></li>
+</ul>
+
+<p>The JAR file is constructed using a batch file, which references a manifest file which notes which file(s) in the JAR are JavaBeans:</p>
+<ul>
+    <li><a href="BuildShowText.html">BuildShowText.bat</a></li>
+    <li><a href="ShowText.mf">ShowText.mf</a></li>
+</ul>
+
+<p class="note">
+    (Note: Instead of using the command line JDK tool to create the JAR, Netscape offers a <a href="http://developer.netscape.com/software/signedobj/jarpack.html#jarpack">graphical JAR creation tool</a>.)
+</p>
+
+<p>Create <code>ShowText.jar</code> by running <code>BuildShowText.bat</code> from the <code>(install dir)/samples/jar/</code> directory.</p>
+
+<hr>
+
+<p>
+    <img src="showtext1.gif" height="342" width="400" alt="showtext1">
+    When you open Visual JavaScript (PR2 or later), create a new project and add a new page. Double click on the new page (Page1.html) in the Project window.
+</p>
+<div class="clear"></div>
+
+<p>
+    <img src="showtext2.gif" height="342" width="400" alt="showtext2">
+    After bringing up the Palette window using the Palette icon on the toolbar, use the <b>Tools | Palette | New</b> menu option to create a new Palette page (called "Unnamed1" or something similar). Switch to this new palette page by clicking on the tab.
+</p>
+<div class="clear"></div>
+
+<p>
+    <img src="showtext3.gif" height="342" width="400" alt="showtext3">
+    Import ShowText.jar using the <b>Tools | Install to Palette | JAR Files</b> option. Using the "Browse" button, select this newly created JAR, then select "OK" to add the JAR to the palette.
+</p>
+<div class="clear"></div>
+
+<p>
+    <img src="showtext4.gif" height="342" width="400" alt="showtext4">
+    Drag the newly created Show Text item into the body of the page. A gray box appears, indicating an applet has been added to the page.
+</p>
+<div class="clear"></div>
+
+<p>
+    <img src="showtext5.gif" height="342" width="400" alt="showtext5">
+    Select the <i>"Form Elements"</i> tab on the palette. Choose the "Text" icon and drag it to the body. A new form is created with a text area.
+</p>
+<div class="clear"></div>
+
+<p>
+    <img src="showtext6.gif" height="342" width="400" alt="showtext6">
+    Select the connection point (the tiny square in the upper right corner of the text field), dragging and dropping the connection onto the ShowText applet on the page.
+</p>
+<div class="clear"></div>
+
+<p>
+    <img src="showtext7.gif" height="342" width="400" alt="showtext7">
+    After you drag the text field's connection point onto the applet, the <i>Connection Builder</i> will appear. Press "Apply" then "Close" to create a connection.
+</p>
+<div class="clear"></div>
+
+<p>Press the preview button on the Visual JavaScript toolbar. In a moment, your browser will load the newly created page. Typing text in the text area, then pressing the "Tab" key, will cause the applet to display the text from the textfield.</p>
+
+<p><b>Congratulations! You have just built and run a Visual JavaScript <i>Crossware Application!</i></b> The result should look something like the following:</p>
+
+<table>
+    <tr>
+        <td>
+            <applet 
+               archive="ShowText.jar" 
+               name="ShowText1" 
+               code="ShowText.class" id="ShowText1">
+                <div id="applet">
+            </applet>
+        </td>
+    </tr>
+</table>
+<p><b><i>Type some text</i></b> into the field below then hit the tab key to see the text displayed in the applet above:</p>
+            <form name="Form3">
+                <input type="text" name="Text1">
+                <input type="submit" value="Submit">
+            </form>
+<hr>
+<p>For information on the file <b><code>Calc.jar</code></b>, see <a href="../jsb/index.html">the JSB Samples</a> page; Calc.jar is a collection of JavaScript Bean (JSB) components.</p>
+<hr>
+<p>The <a href="../../readme.txt">readme file</a> contains additional information and warnings regarding this release.</p>
+
+<script>
+    cheerpjInit();
+    const applet = document.getElementById('applet');
+    const display = cheerpjCreateDisplay(100, 300);
+    applet.appendChild(display);
+</script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netscape</title>
+    <style type="text/css">
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { display: flex; flex-direction: column; height: 100vh; }
+        #root { display: flex; flex-direction: column; height: 100%; }
+        header { flex-shrink: 0; }
+        iframe { flex: 1; width: 100%; border: none; }
+         hr {
+    margin: 1em 0;
+  }
+  header {
+    padding: 8px;
+  }
+  applet {
+    padding: 8px;
+  }
+    </style>
+</head>
+<body>
+   <div id="root">
+    <!--UI upper and buttons-->
+    <header>
+    <nav>
+        <a href="#">File</a>
+        <a href="#">Edit</a>
+        <a href="#">View</a>
+        <a href="#">Go</a>
+        <a href="#">Bookmarks</a>
+        <a href="#">Options</a>
+        <a href="#">Directory</a>
+        <a href="#">Help</a>
+        <br>
+    </nav>
+    <hr>
+    <br>    
+        <button>Back</button>
+        <button>Foreward</button>
+        <button>Reload</button>
+        <button>Images</button>
+        <button>Open</button>
+        <button>Back</button>
+        <button>Find</button>
+        <button>Stop</button>
+    <br>
+    <hr>
+    </header>
+       <iframe src="parser.html" frameborder="0" title="netscape" sandbox="allow-forms"></iframe>
+   </div> 
+</body>
+</html>

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Using the JavaScriptBean Builder</title>
+   <style type="text/css">
+  :root {
+    --font: 16px;
+    --largeimgWidht: 638px;
+    --largeimgHeight:545px;
+  }
+  * {
+    text-align: center;
+    font-size: var(--font);
+  }
+  .draft {
+    text-align: center !important;
+  }
+  .caption {
+    font-size: calc(var(--font) - 2px);
+  }
+  .img-larger{
+    width: calc(var(--largeimgWidht) + 113px);
+    height: var(--largeimgWidht);
+  }
+
+  .img-large{
+    width: var(--largeimgWidth);
+    height: var(--largeimgHeight);
+  }
+  .img-small{
+     width: calc(var(--largeimgWidht) - 317px);
+     height: calc(var(--largeimgHeight) - 423px);
+  }
+</style>
+</head>
+<body>
+<h1>Using JavaScriptBean Builder</h1>
+<p class="draft">Preliminary Draft - Preview Release 1&nbsp;
+</p>
+<ol>
+<li><a href="#Introduction">Introduction to JavaScriptBean
+        Builder</a><ul type="disc">
+            <li><a href="#System Requirements">System
+                Requirements</a></li>
+            <li><a href="#What You Should Know">What You Should
+                Already Know</a></li>
+        </ul>
+    </li>
+    <li><a href="#Understaning the UI">Understanding the
+        JavaScriptBean Builder Interface</a></li>
+    <li><a href="#Creating a JSBean">Creating a New JavaScript
+        Component</a></li>
+    <li><a href="#Working in Component View">Working in Component
+        View</a></li>
+    <li><a href="#Working in Source View">Working in Source View</a></li>
+</ol>
+<p><em><strong>Note: </strong></em><em>This</em><em><strong> </strong></em><em>document
+discusses how you can use JavaScriptBean Builder to create
+JavaScript components for Visual JavaScript. For technical
+information on JavaScript components, refer to the Visual
+JavaScript Component Developer's Kit (CDK) documentation or the
+Netscape TechNote, Creating JavaScript Components.</em></p> 
+<hr>
+<h2><a name="Introduction"></a>Introduction to JavaScriptBean
+Builder</h2>
+<p>JavaScriptBean Builder is a visual tool developed by <a
+href="http://www.acadians.com">Acadia Software</a> that is
+available for Windows 95 and Windows NT. It is intended to be
+used by Visual JavaScript developers who want to build
+ready-to-use JavaScript components that can be easily dropped
+into the Visual JavaScript palette. JavaScript (JS) components
+(sometimes referred to as &quot;JavaScript beans&quot;) are
+packages of JavaScript code that have a well defined interface of
+properties, events, and methods. A component is defined using
+HTML-like tags to describe its structure and stored in a .JSB
+file. </p>
+<p>Major features of JavaScriptBean Builder include: </p>
+<ul>
+    <li>Visual environment for developing JS components</li>
+    <li>Visual assembly of a component's interface (properties,
+        methods, events, and so on) without working with metatags
+        themselves</li>
+    <li>Fully-functional editor supporting color syntax
+        highlighting, Auto Indent, bookmarks, etc.</li>
+    <li>Built-in JavaScript 1.2 object model and language
+        reference tree</li>
+    <li>File drag-&amp;-drop functionality (drag-&amp;-drop .JSB
+        files from Windows Explorer into the JavaScriptBean
+        Builder window). </li>
+</ul>
+<h3><a name="System Requirements"></a>System Requirements</h3>
+<ul>
+    <li>Windows 95 or Windows NT</li>
+    <li>16MB of RAM </li>
+    <li>2MB of hard disk space</li>
+</ul>
+
+<h3><a name="What You Should Know"></a>What You Should Already
+Know</h3>
+
+<p>This documentation assumes you have some background in the
+following areas: </p>
+
+<ul>
+    <li>Understanding of the Internet and World Wide Web (WWW)</li>
+    <li>Working knowledge of the JavaScript language and of the
+        Visual JavaScript development environment</li>
+    <li>Understanding of JS components and their architecture</li>
+</ul>
+
+<hr>
+
+<h2><a name="Understaning the UI"></a>Understanding the
+JavaScriptBean Builder Interface</h2>
+
+<p>The user interface of JavaScriptBean Builder is task-oriented
+and is divided into two separate &quot;views&quot; or modes: </p>
+
+<ul>
+    <li><em>Component View</em>. Define your JS component
+        interface using Component View (shown in Figure 1.1). Use
+        the Component pane to add properties, events, methods,
+        method parameters, and interfaces to your component. Use
+        the Attribute pane to define properties associated with a
+        component descriptor.</li>
+</ul>
+<p><img src="jsbb001.gif" class="img-large"></p>
+<p class="caption"><strong>Figure 1.1. Component
+View of JavaScriptBean Builder</strong></p>
+<ul>
+    <li><em>Source View</em>. Write your JS constructor function
+        and other supporting code using Source View (See Figure
+        1.2). All of the code entered into the source editor will
+        be placed inside the &lt;JSB_CONSTRUCTOR&gt; tag. </li>
+</ul>
+<hr>
+<p><img src="jsbb002.gif" class="img-larger"></p>
+
+<p align="center"><font size="2"><strong>Figure 1.2. Source View
+of JavaScriptBean Builder</strong></font></p>
+
+<hr>
+<h2><a name="Creating a JSBean"></a>Creating a New JavaScript
+Component</h2>
+
+<p>To create a new JavaScript component, follow the steps
+provided below after running the JavaScriptBean Builder. </p>
+
+<ol>
+    <li><strong>Create a new component description file. </strong><p>Click
+        the New button on the toolbar (or choose New/Component
+        from the File menu). The New JavaScript Component dialog
+        box appears. </p>
+        <p><img src="jsbb003.gif" class="img-small"></p>
+    </li>
+    <li><strong>Name the component. </strong><p>Enter a name for
+        the new component in the dialog box.<strong> </strong>The
+        value you enter should be a fully qualified name for the
+        component. Like Java classes, it is recommended that you
+        organize your JS components into packages to avoid name
+        collisions with other components. (See CDK documentation
+        for more information on naming conventions of JS
+        components.) </p>
+        <p>JavaScriptBean Builder will display your new component
+        in Component View. </p>
+    </li>
+    <li><strong>Define component attributes. </strong><p>In the
+        Attributes pane, define the descriptor attributes for the
+        JS component. The attributes you define will be placed in
+        the &lt;JSB_DESCRIPTOR&gt; tag. </p>
+    </li>
+    <li><strong>Add component descriptors.</strong> <p>Add
+        properties, methods, events, and interfaces to the
+        component by clicking on the associated toolbar button
+        (or selecting New/xxx from the File menu). </p>
+        <p><em>Tip: Use the right mouse button in the Component
+        pane to display a popup menu</em> <em>to access the New
+        commands.</em></p>
+        <p>When you add a new descriptor, it will be added to the
+        Component pane with the name of &quot;Untitled&quot;.
+        Change the name to something meaningful and click the
+        Enter key to keep the name. Press the Tab key to move to
+        the Attributes pane and around its fields. </p>
+    </li>
+    <li><strong>Write constructor function. </strong><p>When you
+        have finished defining the component interface, click the
+        Source View tab to display the source code editor. Define
+        the constructor function and any other supporting
+        functions in the editor. All of the code entered will be
+        contained in the &lt;JSB_CONSTRUCTOR&gt; tag when the
+        component is saved to a .JSB file. </p>
+    </li>
+    <li><strong>Save the component. </strong><p>When you are
+        ready to save, click the Save button on the toolbar (or
+        choose Save from the File menu). You will be prompted for
+        the name of the .JSB file. Click OK to save.
+        JavaScriptBean Builder will save your component
+        definition using HTML-like metatags in a .JSB file. </p>
+    </li>
+</ol>
+<p>You are now ready to install the JS component to the Visual
+JavaScript palette or place into a JAR file using the JAR
+Packager.</p>
+
+<hr>
+
+<h2><a name="Working in Component View"></a>Working in Component
+View</h2>
+<p>In addition to adding component descriptors and attributes,
+you can also perform the following tasks in Component View: </p>
+<h3>Renaming a Component or Component Descriptor</h3>
+<p>To rename a component or a component descriptor: </p>
+<ol>
+    <li>Select the desired element in the Component pane. </li>
+    <li>Press F2 to enter edit mode in the treeview. (Or
+        right-click and choose the Rename command from the popup
+        menu.)</li>
+    <li>Enter a new name in the box provided and click Enter to
+        keep changes. </li>
+</ol>
+<p><em>Tip: Alternatively, you can change the Name field in the
+Attributes pane. The Component pane will automatically update. </em></p>
+
+<h3>Deleting a Component Descriptor</h3>
+
+<p>To delete a component descriptor: </p>
+
+<ol>
+    <li>Select the desired component descriptor in the Component
+        pane. </li>
+    <li>Press the Delete key. (Or right-click and choose the
+        Delete command from the popup menu.)</li>
+    <li>You will be asked to confirm the delete. If you choose
+        Yes, the component descriptor and its attributes will be
+        removed from the component definition. </li>
+</ol>
+
+<hr>
+
+<h2><a name="Working in Source View"></a>Working in Source View</h2>
+
+<p>Source View is used to write the component's constructor
+function and related support functions. While in Source View, you
+can perform the following tasks: </p>
+
+<h3>Using the JavaScript Language Reference </h3>
+
+<p>The JavaScript Reference tree can be used by the component
+developer when writing the Constructor function. The JS Reference
+provides support for JavaScript 1.2 as well as the latest
+server-side LiveWire language extensions. You can use the
+reference tree to locate the desired JavaScript language element
+or construct or view the interrelationships of the objects in the
+JS object hierarchy. </p>
+
+<p><font color="#FF0000"><em><strong>Note for PR1:</strong></em></font><em>
+For this release, the JavaScript Language Reference tree is for
+display only. You cannot drag-&amp;-drop elements from the
+treeview into your source code. </em></p>
+
+<h3>Setting Editor Preferences</h3>
+
+<p>You can set source editor preferences in the Preferences
+dialog box. You can access this dialog box by choosing
+Preferences from the Edit menu. </p>
+
+<h3>Finding Text</h3>
+
+<p>You can search for text in the active source file by choosing
+Find from the Search menu (or by clicking the Find button on the
+toolbar). </p>
+
+<p>Use the Find dialog box as follows: </p>
+
+<ul>
+    <li>Enter the text you wish to locate in the Find what box. </li>
+    <li>Check Match whole word only to locate text only if it
+        matches a whole word.</li>
+    <li>Check Match case to locate text only if it exactly
+        matches the capitalization of the text to find. </li>
+    <li>Specify the direction to search from the insertion point
+        by selecting Up or Down in the Direction box. </li>
+    <li>Click the Find Next button to locate the next match. </li>
+    <li>Click the Close button to end the Find command. </li>
+</ul>
+
+<p><em>Tip: After you have closed the Find dialog box, you can
+search for the same text by choosing Find Next from the Search
+menu or by clicking F3.</em></p>
+
+<h3>Replacing Text</h3>
+
+<p>You can replace text in the active source file by choosing
+Replace from the Search menu. </p>
+
+<p>Use the Replace dialog box as follows: </p>
+
+<ul>
+    <li>Enter the text you wish to replace in the Find what box. </li>
+    <li>Enter the replacement text in the Replace with box. </li>
+    <li>Check Match whole word only to locate text only if it
+        matches a whole word.</li>
+    <li>Check Match case to locate text only if it exactly
+        matches the capitalization of the text to find. </li>
+    <li>Click the Find Next button to locate the next match. </li>
+    <li>Click the Replace button to replace the most recently
+        found text with the replacement text. </li>
+    <li>Click the Replace All button to replace all instances of
+        the find text with the replacement text. </li>
+    <li>Click the Close button to end the Replace command. </li>
+</ul>
+
+<p><em>Tip: To undo replacements that have already occurred,
+close the Replace dialog box and choose Undo from the Edit menu.
+If you have performed incremental replace operations, you will
+need to choose Undo for each of these actions. If you replaced
+all instances using Replace All, a single Undo will restore your
+changes. </em></p>
+<h3>Finding Matching Brace </h3>
+<p>JavaScript uses brackets {} to encapsulate portions of code,
+such as a complete function or the if portion of an if..else
+statement. Each open bracket { must have a matching end bracket }
+or else you will get a syntax error. To determine a bracket's
+match, use the Find Matching Brace from the Search menu (or click
+F4). </p>
+<h3>Setting a Bookmark </h3>
+<p>You can set a bookmark anywhere in the active source window by
+choosing Set Bookmark from the Search menu. This setting will
+mark the current location and return to it when you choose the
+Find Bookmark menu option. </p>
+<p><em>Note: A bookmark remains in effect until you set a new
+bookmark or you close the source file window. </em></p>
+<h3>Finding a Bookmark</h3>
+<p>Choose Find Bookmark from the Search menu to locate the
+bookmark that you previously set using the Set Bookmark command. </p>
+<h3>Jumping to a Line Number</h3>
+<p>You can jump to a specific line number in the active source
+file by choosing Goto Line from the Search menu. The Goto Line
+Number dialog box prompts you for the line number you want to
+find. When this dialog box is displayed, the current line number
+is shown in the box.</p>
+<footer>
+<p>&nbsp;</p>
+<p><em>Last modified: June 12, 1997</em><br>
+Copyright 1997 <a href="http://www.acadians.com">Acadia
+Software, Inc.</a><br>
+</p>
+</footer>
+</body>
+</html>

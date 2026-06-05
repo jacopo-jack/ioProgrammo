@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visual JavaScript Component Developer's Kit</title>
+    <style type="text/css">
+       :root{
+         --size: 10px;
+       }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffffff;
+            margin: 0;
+            padding: 20px;
+        }
+        header {
+            background-color: #333;
+            padding: 10px 20px;
+        }
+        header a {
+            color: white;
+            text-decoration: none;
+            margin-right: 15px;
+        }
+        header a:hover {
+            text-decoration: underline;
+        }
+        p{
+            font-size: calc(var(--size) + 3px);
+        }
+        #mail{
+            font-size: calc(var(--size) - 1px);
+        }
+        #frameset {
+            display: grid;
+            grid-template-columns: 153px 1fr;
+            height: calc(100vh - 70px);
+        }
+        #toc {
+            width: 100%;
+            height: 100%;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            margin: 1px;
+        }
+        #content {
+            width: 100%;
+            height: 100%;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            margin: 10px 5px;
+        }
+    </style>
+</head>
+<body>
+<div id="frameset">
+       <iframe src="toc.htm" name="toc" id="toc"></iframe>
+       <iframe src="contents.htm" name="content" id="content"></iframe>
+</div>
+</body>
+</html>

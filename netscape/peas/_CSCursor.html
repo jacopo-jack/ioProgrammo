@@ -1,0 +1,106 @@
+<HTML>
+<BODY>
+<server>
+function displayColTypes(c) {
+	write("<TABLE BORDER>")
+	for (col in c) {
+		write("<TR>")
+		write( "<TD>" + col + " </TD>" )
+		write("<TD>" + ( (typeof(c[col]) == "object") ? "date" : typeof(c[col]) ) + "</TD>")
+		write("</TR>")
+	}
+	write("</TABLE>")
+} //displayColTypes
+
+function ES2displayColTypes(c) {
+	write("<TABLE BORDER>")
+	for (col in c) {
+		write("<TR>")
+		write( "<TD>" + col + " </TD>" )
+		write("<TD> string </TD>")
+		write("</TR>")
+	}
+	write("</TABLE>")
+} //ES2displayColTypes
+
+
+function displayQuery(c) {
+	write("<TABLE BORDER>")
+	write("<TR>")
+	for (col in c)
+		write( "<TH>" + col + " </TH>" )
+	write("</TR>")
+	while (c.next()) {
+		write("<TR>")
+		for (col in c)
+			write("<TD>" + c[col] + "</TD>")
+		write("</TR>")
+	}
+	write("</TABLE>")
+} //displayQuery
+
+if ( ( (request.SQL == null) || (request.SQL == "") ) && ( (request.update == null) || (request.update == "") ) )
+	write("<P>Error - No query or update defined.")
+
+if(!database.connected())
+  database.connect(project.dbType, project.dbServer, project.userName, project.password, project.dbName)
+
+/*
+else if (server.httpdlwVersion.indexOf("3.0") != -1) { // ----- for server 3.0:  --------
+	db = project.sharedConnectionPool.connection("clientSideCursor", 30)
+	if  (!db.connected()) {
+		write("Error: Unable to connect to database.")
+		write("<P>Major Error Message: " + db.majorErrorMessage() )
+		write("<P>Minor Error Message: " + db.minorErrorMessage() )
+		write("<P>Major Error Code: " + db.majorErrorCode() )
+		write("<P>Minor Error Code: " + db.minorErrorCode() )
+	}
+
+	if ( (request.SQL != null) && (request.SQL != "") ) {
+		curs = db.cursor(request.SQL)
+		displayQuery(curs)
+		displayColTypes(curs)
+		if (result != 0)
+			write("<P>Operation failed:<BR>" + request.SQL + "<BR>Status code: " + result)
+	} else if ( (request.update != null) && (request.update != "") ) {
+		result = db.execute(request.update)
+		if (result == 0)
+			write("<P>Operation successful:<BR>" + request.update)
+		else
+			write("<P>Operation failed:<BR>" + request.update + "<BR>Status code: " + result)
+	}
+} else {	// ----- for server 2.0:  --------
+*/
+	if  (!database.connected()) {
+		write("Error: Unable to connect to database.")
+		write("<P>Major Error Message: " + database.majorErrorMessage() )
+		write("<P>Minor Error Message: " + database.minorErrorMessage() )
+		write("<P>Major Error Code: " + database.majorErrorCode() )
+		write("<P>Minor Error Code: " + database.minorErrorCode() )
+	}
+	if ( (request.SQL != null) && (request.SQL != "") ) {
+		curs = database.cursor(request.SQL)
+		displayQuery(curs)
+		if (server.httpdlwVersion.indexOf("3.0") != -1)
+			displayColTypes(curs)
+		else
+			ES2displayColTypes(curs)
+
+		if (result != 0)
+			write("<P>Operation failed:<BR>" + request.SQL + "<BR>Status code: " + result)
+	} else if ( (request.update != null) && (request.update != "") ) {
+		result = database.execute(request.update)
+		if (result == 0)
+			write("<P>Operation successful:<BR>" + request.update)
+		else
+			write("<P>Operation failed:<BR>" + request.update + "<BR>Status code: " + result)
+	}
+//}
+
+if ( request.redirect != null ) {
+	redirect( request.redirect )
+}
+
+</server>
+</BODY>
+</HTML>

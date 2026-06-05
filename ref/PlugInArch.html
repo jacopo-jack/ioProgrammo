@@ -1,0 +1,305 @@
+<HTML>
+<HEAD>
+   <META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
+   <META NAME="GENERATOR" CONTENT="Mozilla/4.01 [en] (WinNT; I) [Netscape]">
+   <TITLE>Visual JavaScript Plug-In Interfaces Specification</TITLE>
+</HEAD>
+<BODY bgcolor=#ffffff>
+
+<CENTER>
+<H1>
+Visual JavaScript Plug-In Interfaces Specification</H1></CENTER>
+
+<CENTER><B><FONT COLOR="#000000">Preliminary Draft - Preview Release 2</FONT></B></CENTER>
+
+
+<P><font color=#FF0000><b><i>The Visual JavaScript Plug-In interfaces are not available in
+VJS PR2.  This information is provided so that developers can prepare to support
+the Plug-in Architecture.</i></b></font>
+<OL>
+<LI>
+<A HREF="#Overview">Overview</A></LI>
+
+<LI>
+<A HREF="#Page Oriented">Page Oriented Plug-Ins</A></LI>
+
+<LI>
+<A HREF="#Component Oriented">Component Level - Customizers</A></LI>
+
+<LI>
+<A HREF="#Property Editors">Property Editors</A></LI>
+</OL>
+
+<HR WIDTH="100%">
+<H2>
+<A NAME="Overview"></A>1.0 Overview</H2>
+Component developers can extend the Visual JavaScript development environment
+through <I>Visual JavaScript Plug-ins</I>. There are three basic types
+of plug-ins:
+<OL>
+<LI>
+<A HREF="#Page Oriented">Page-oriented</A> plug-ins which edit a page.</LI>
+
+<LI>
+<A HREF="#Component Oriented">Customizers</A> that edit a component or
+bean.</LI>
+
+<LI>
+<A HREF="#Property Editors">Property Editors</A> for editing component
+properties.</LI>
+</OL>
+
+<H2>
+<A NAME="Page Oriented"></A>2.0 Page-Oriented Plug-Ins</H2>
+Page-oriented plug-ins use the same interfaces as those provided by Netscape
+Composer, as described in the <A HREF="http://developer.netscape.com/library/one/sdk/composer.html">Composer
+Plug-in SDK</A>.
+
+<P>The key points of the Composer plug-in architecture are:
+<OL>
+<LI>
+The plug-in interface is written in Java. Developers must write the interface
+part of their plug-in as a Java class. They can, however, use the full
+power of the Netscape Java environment. This means that they can use JRI
+to call into another language, such as C or JavaScript.</LI>
+
+<LI>
+The composer passes the whole HTML document to the plug-in. The plug-in
+edits the document, and then returns. The composer then reflects the changes
+that the plug-in made.</LI>
+
+<LI>
+Plug-ins store their UI strings in a properties file. This allows internationalization
+by editing the text file.</LI>
+</OL>
+The Composer plug-in API is UI-toolkit neutral. Plug-ins can be written
+to use any UI toolkit, including AWT, Netscape IFC, or the platform native
+UI. The Composer plug-in API is simple. Here are the main public classes:
+<TABLE BORDER WIDTH="100%" >
+<TR>
+<TD>
+<CENTER><B><FONT SIZE=+1>Class&nbsp;</FONT></B></CENTER>
+</TD>
+
+<TD>
+<CENTER><B><FONT SIZE=+1>Description&nbsp;</FONT></B></CENTER>
+</TD>
+</TR>
+
+<TR>
+<TD>netscape.plugin.composer.Plugin&nbsp;</TD>
+
+<TD>The base class for all composer plug-ins.&nbsp;</TD>
+</TR>
+
+<TR>
+<TD>netscape.plugin.composer.Document&nbsp;</TD>
+
+<TD>An HTML document. Includes images, plug-ins, etc..&nbsp;</TD>
+</TR>
+
+<TR>
+<TD>netscape.plugin.composer.io.LexicalStream&nbsp;</TD>
+
+<TD>Converts a String or a Unicode stream into HTML&nbsp; tokens.&nbsp;</TD>
+</TR>
+
+<TR>
+<TD>netscape.plugin.composer.io.Token&nbsp;</TD>
+
+<TD>The base class for all Tokens.&nbsp;</TD>
+</TR>
+
+<TR>
+<TD>netscape.plugin.composer.io.Text&nbsp;</TD>
+
+<TD>The HTML text Token.&nbsp;</TD>
+</TR>
+
+<TR>
+<TD>netscape.plugin.composer.io.Tag&nbsp;</TD>
+
+<TD>The HTML tag Token.&nbsp;</TD>
+</TR>
+
+<TR>
+<TD>netscape.plugin.composer.io.Comment&nbsp;</TD>
+
+<TD>The HTML comment Token.&nbsp;</TD>
+</TR>
+</TABLE>
+
+<H3>
+Plug-in Interface</H3>
+The plug-in must support the Plugin interface.&nbsp; It consists of:
+<UL>
+<LI>
+The default constructor for a Plugin. If you have a default constructor,
+it must be public so that your plugin can be instantiated by name. (Also,
+your plugin class must be a public class so that it can be instantiated
+by name.) default constructor</LI>
+
+<LI>
+getName - This text will show up as the text of a menu item.</LI>
+
+<LI>
+getCategory -&nbsp; This text will show up as the title of a menu that
+contains the plugin. If several plugins use the same category, they will
+all show up in the same menu.</LI>
+
+<LI>
+getHint - This is a one-sentence description of what the plugin does.</LI>
+
+<LI>
+perform - Execute the plugin. Override this method to perform the bulk
+of your work. This is where your plugin gets the text out of the document,
+analyzes it, interacts with the user, and modifies the text of the document.&nbsp;
+The rest of the Visual JavaScript user interface is held in a modal state
+while your plugin is executing. So either finish quickly, or display a
+progress dialog, or otherwise let the user know what's going on.</LI>
+</UL>
+Plugins allow arbitrary transformations of the current document. When the
+user invokes a plugin, the plugin's perform method is called with the current
+document. The plugin can then examine the existing document and modify
+it. Plugins are like Applet or Application, in that they are the main class
+of your mini application. This is where the flow of control transfers from
+the editor to you. The document can change arbitrarily between calls to
+perform. You may even be given two different documents on two successive
+calls to perform.
+
+<P>Categories are used in the user interface to collect plugins into groups
+that are meaningful to users. You can use your own category to put all
+of your product's plugins into one category. Or, you can place your plugins
+into several categories. It's up to you.
+<H3>
+Packaging Plugins</H3>
+To package your plugin, create a JAR file with the file name cpXXX.zip,
+where XXX can be anything you want (it must be unique, so use your company
+name or the plugin name.) Put all your classes into that .zip file. At
+the top level of the .zip archive, add a file called "netscape_plugin_composer.ini".
+<H3>
+Format of the "netscape_plugin_composer.ini" file.</H3>
+It is in standard java "Properties" file format. The following properties
+are 'well known', and are used by
+<BR>the composer plugin framework:
+<UL>
+<LI>
+netscape.plugin.composer.factory - a single classname of a Factory class.</LI>
+
+<LI>
+netscape.plugin.composer.classes - a colon-seperated list of the classnames
+of the plugins in this archive.</LI>
+</UL>
+Your plugin's class name should be listed as the value of the netscape.plugin.composer.classes
+property. You can place several plugins in the same plugin file. All the
+plugin names should be listed in the netscape.plugin.composer.classes property.
+
+<P>Alternatively, you can use a factory class to create your plugins at
+runtime.
+<H3>
+Installing the Plugin</H3>
+TBD
+<H2>
+<A NAME="Component Oriented"></A>3.0 Component Oriented Plug-Ins</H2>
+Individual component objects (beans) may be edited with a Java Beans "Customizer".&nbsp;
+This is aimed at components that are more for which Visual JavaScript's
+inspector interface is not adequate. The definition of a customizer follows
+that of Java Beans with a few small modifications.
+
+<P>All customizers must implement the java.beans.Customizer interface,
+which consists of three methods:
+<UL>
+<LI>
+setObject call to give the object to the customizer</LI>
+
+<LI>
+addPropertyChangeListener</LI>
+
+<LI>
+removePropertyChangeListener</LI>
+</UL>
+These last two methods are used to add and remove PropertyChange listeners.
+The customizer must send propertyChange events when a property of the object
+is modified.&nbsp; Otherwise the customizer has full control of the embedded
+java bean.&nbsp; The customizer class for a bean is specified in the BeanInfo
+class.
+<H3>
+Difference from Java Beans Spec</H3>
+The specification states that customizers "should" inherit from the java.awt.Component
+class.&nbsp; Visual JavaScript uses the Netscape IFC, so Visual JavaScript
+customizers will extend an IFC class instead.&nbsp; The specification states
+that customizers "should" run in an AWT Dialog window, but it does not
+state whether the customizer creates that Dialog window, or whether the
+controlling application does. Visual JavaScript will try to support these
+as specified.
+
+<P>Additionally, a customizer will be allowed to be an IFC InternalWindow.&nbsp;
+Visual JavaScript will test first for this case, and run the customizer
+this way, before it tests for java.awt.Component.
+<H2>
+<A NAME="Property Editors"></A>4.0 Property Editors.</H2>
+A value-oriented editor is known as a PropertyEditor, and conforms to the
+Java Beans standard way to extend the capability of the inspector (property
+sheet) to handle new data types.&nbsp; All property editors must implement
+the java.beans.PropertyEditor interface.&nbsp; This includes the following
+methods:
+<UL>
+<LI>
+addPropertyChangeListener - so that the inspector and the rest of Visual
+JavaScript can be notified of a property value change.</LI>
+
+<LI>
+removePropertyChangeListener</LI>
+
+<LI>
+getAsText - this is how the inspector will retrieve the edited value.&nbsp;
+Visual JavaScript attribute values are Unicode and can use any character
+at this level.&nbsp; The conversion to an HTML representation is done automatically
+at a lower level.</LI>
+
+<LI>
+setAtText - inspector will give the text value to the property editor with
+this method.</LI>
+
+<LI>
+getValue - probably not used</LI>
+
+<LI>
+setValue - probably not used</LI>
+
+<LI>
+supportsCustomEditor - whether the call below will work.</LI>
+
+<LI>
+getCustomEditor - this is the editor that is invoked when the button to
+the right of the value is pressed at editing time.&nbsp; This call returns
+an awt.Component. Visual JavaScript might support this.</LI>
+
+<LI>
+getIFCEditor - returns an IFC View class that supports a pop-up dialog
+for custom editing of the property value.</LI>
+
+<LI>
+isPaintable - tells whether it has code to draw itself.&nbsp; If so, the
+paintValue method will be called as necessary.</LI>
+
+<LI>
+paintValue - the method that is called so the value can be painted to the
+graphics context.</LI>
+
+<LI>
+getJavaInitializationString - this string value may not be used</LI>
+
+<LI>
+getTags - probably not used.</LI>
+</UL>
+
+<H3>
+Difference from Beans Spec</H3>
+The <B>getIFCEditor </B>command is an extension to the JavaSoft spec designed
+to allow people to provide IFC oriented pop-up customizers.&nbsp;<!--
+Need to resolve what class this should inherit from.  The rest should work as 
+specified in the Java Beans Spec. 
+-->
+</BODY>
+</HTML>

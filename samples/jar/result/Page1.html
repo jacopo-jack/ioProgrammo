@@ -1,0 +1,24 @@
+<HTML><HEAD><SCRIPT PURPOSE="ConnectorHandler" ID="document_Form3_Text1_onchange">
+function document_Form3_Text1_onchange() {
+//!!//<_FRAGMENT_ ID="_CONNECTOR_1">
+document.ShowText1.setMessage(document.Form3.Text1.value);
+//!!//</_FRAGMENT_>
+}
+</SCRIPT>
+</HEAD><BODY><P><APPLET NAME="ShowText1" CODE="ShowText" MAYSCRIPT HEIGHT="100" WIDTH="300" ID="ShowText1" FILEREFS="ShowText.class,ShowTextBeanInfo.class" DISPLAYNAME="ShowText" SHORTDESCRIPTION="ShowText" ICONNAME="PIDefault"><PARAM NAME="message" VALUE="">
+</APPLET></P><P><B><I>Type some text</I></B> into the field below then hit the tab key to see the text displayed in the applet above:</P><FORM NAME="Form3"><INPUT TYPE="Text" NAME="Text1" DISPLAYNAME="Text" SHORTDESCRIPTION="Text" ICONNAME="PIText"></FORM><SCRIPT PURPOSE=ConnectorInfo>
+function doWire() {
+
+//!!//<_COMPONENT_ ID="document.Form3.Text1">
+//!!// <_EVENT_ ID="onchange" MODEL="HTML" HANDLER="document_Form3_Text1_onchange">
+//!!//  <_CONNECTOR_ TARGET_COMPONENT="document.ShowText1" SOURCE_PROPERTY="value" TARGET_PROPERTY="message" TYPE="PROPERTY" ID="_CONNECTOR_1">
+document.Form3.Text1.onchange=document_Form3_Text1_onchange;
+//!!// </_EVENT_>
+//!!//</_COMPONENT_>
+}
+window.onload = doWire;
+function doPop() {
+}
+window.onunload = doPop;
+</SCRIPT></BODY>
+</HTML>

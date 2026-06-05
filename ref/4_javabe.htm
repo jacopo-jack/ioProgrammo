@@ -1,0 +1,230 @@
+<html><head><title>Using Java Objects as Components</title></head>
+<body bgcolor="#FFFFFF">
+<a href="3_jscomp.htm">[Previous]</a> <a href="9_jsbref.htm">[Next]</a> <a href="contents.htm">[TOC]</a> <a href="9_jsbref.htm">[Index]</a>
+<HR>
+<A NAME="1001595">
+<P></A><center><H1>Chapter 3<br><A NAME="1005523">
+Using Java Objects as Components</H1>
+</A></center>
+
+<A NAME="Introduction to Java Objects"></A>
+<A NAME="1005553">
+<H2> Introduction to Java Objects</H2>
+</A>
+<A NAME="1007823">
+This document describes how to use Java objects as component in Visual JavaScript. Certain Java objects can be used in Visual JavaScript applications. These include:<P></A>
+<ul><P>
+<A NAME="1007825">
+<LI>Existing Java applets</LI>
+</A><P>
+<A NAME="1007826">
+<LI>Applets implemented as Java Beans</LI>
+</A><P>
+<A NAME="1007827">
+<LI>Java objects created using the JavaScript new operator (i.e., LiveConnect objects)</LI>
+</A></ul><A NAME="1008177">
+The advantage to using an existing Java applet is that many such applets can be incorporated into Visual JavaScript applications without modification.<P></A>
+<A NAME="1008148">
+The advantage to using an applet implemented as a Java Bean is that it includes a BeanInfo that describes the applet's properties, methods, and events. Visual JavaScript makes use of this information to display information about the object to developers at design time. Using this information enables developers to integrate the Java object into applications more easily.<P></A>
+<A NAME="1008147">
+Finally, for components without user interfaces, the JavaScript new operator provides a way to use components implemented in Java, including Java Beans, that are described using JavaScript Bean (JSB) files. Creating a JavaScript component using JSB files is described in <a href="3_jscomp.htm#1005523">"Creating JavaScript Components"</a>. The JSB file structure and the syntax of its tags is described in <a href="9_jsbref.htm#1005523">"JSB File Structure Reference"</a>.<P></A>
+
+<A NAME="Using Existing Applets"></A>
+<A NAME="1007835">
+<H2> Using Existing Applets</H2>
+</A>
+<A NAME="1007837">
+Applets written with JDK 1.02 can be used without modification in Visual Javascript. An applet can be embedded in a Visual JavaScript page either by:<P></A>
+<ul><P>
+<A NAME="1008233">
+<LI>Importing pages from an existing web site.</LI>
+</A><P>
+<A NAME="1008238">
+<LI>Creating an applet tag manually.</LI>
+</A></ul>
+<A NAME="Head2;"></A>
+<A NAME="1008228">
+<H3> Importing Pages</H3>
+</A>
+
+<A NAME="1008275">
+Choose File |Import to import an applet on an existing web site page into Visual JavaScript. The page can be local or remote. Visual JavaScript reads the HTML page and adds any directly referenced files to the current Visual JavaScript project file. Files added to the project include the .CLASS file specified in the CODE attribute of the &lt;APPLET&gt; tags that appear on the page.<P></A>
+<blockquote><b>NOTE: </b><a name="1008277">
+If an applet depends on other .CLASS or support files that are not directly referenced on 
+the HTML page, these files are not automatically imported. You must repeat the import 
+command for each of these extra files, and you must set the &lt;APPLET&gt; tag's 
+FILEREFS attribute to list these files. FILEREFS is a quoted string consisting of a 
+comma-delimited list of files. The list of files is used by Visual JavaScript to ensure that 
+as the applet component is used in applications and deployed, its support files are also 
+used and deployed.
+</blockquote>
+</a>
+
+<A NAME="Head2;"></A>
+<A NAME="1008280">
+<H3> Creating an Applet Tag by Hand</H3>
+</A>
+
+<A NAME="1007848">
+Instead of importing a page containing an applet into a Visual JavaScript project, you can create an applet tag by hand. In this case, you must import the applet's .CLASS file into the project. If the applet also depends on other .CLASS or support files, you must repeat the import command for each of these extra files, and you must set the &lt;APPLET&gt; tag's FILEREFS attribute to list these files. FILEREFS is a quoted string consisting of a comma-delimited list of files. The list of files is used by Visual JavaScript to ensure that as the applet component is used in applications and deployed, its support files are also used and deployed.<P></A>
+
+<A NAME="Creating and Using Java Beans"></A>
+<A NAME="1007851">
+<H2> Creating and Using Java Beans</H2>
+</A>
+<A NAME="1008321">
+Java Beans are Java classes written in accordance with the Sun Microsystems Java Beans specification. This document explains how to incorporate a Java Bean component into a Visual JavaScript project, and describes some Visual JavaScript PR2 restrictions about using JavaBeans, but it does not describe the actual implementation of a Java Bean component. The Java Beans specification can be found at <a HREF="http://splash.javasoft.com/beans" TARGET="_blank">http://splash.javasoft.com/beans</a>. <P></A>
+
+<A NAME="Head2;"></A>
+<A NAME="1008322">
+<H3> Adding Beans to Visual JavaScript</H3>
+</A>
+
+<A NAME="1007858">
+To use a Java Beans component to build Visual JavaScript applications, follow these steps:<P></A>
+<ol>
+<p>
+<a name="1008369">
+<li>Package the Java Bean component and its supporting files into a JAR file. To create a JAR file, see <a href="4_javabe.htm#1008376">"Creating a JAR File"</a>. Visual JavaScript supports both compressed and uncompressed JAR files.
+</a>
+
+<p>
+<a name="1008373">
+<li>Import the Java Bean component to a Visual JavaScript palette. Choose Tools | Install to Palette | New, and select the JAR file containing the Java Bean component. Importing the Java Bean to the palette creates an &lt;APPLET&gt; tag with a FILEREFS attribute referring to all the files in the JAR. This ensures that supporting files get deployed with the component.
+</a>
+
+</ol>
+
+<A NAME="Head3;"></A>
+<A NAME="1008376">
+<H4> Creating a JAR File</H4>
+</A>
+
+<A NAME="1008404">
+To create a JAR file, you need the Java Developer's Kit (JDK) version 1.1, which you can download from the JavaSoft web site. Ordinarily, at least one of the files you put into a JAR file must be a JavaBean as defined in the JDK 1.0.2 transitional bean specification.<P></A>
+<A NAME="1008379">
+To create the JAR file using the JAR packager in the JDK, follow these steps:<P></A>
+<ol>
+<p>
+<a name="1008380">
+<li>Create a temporary working directory. Copy the beans and any related .CLASS files to the working directory. 
+</a>
+
+<p>
+<a name="1008381">
+<li>Create subdirectories for your CLASS files, if necessary. If the classes are in packages, you must make subdirectories. Make the subdirectories relative to the working directory, and move the beans into them. For example, if a Java Bean "Molecule.class" is in the package "sunw.demo.molecule", you should move Molecule.class to the subdirectory sunw/demo/molecule under your working directory. 
+</a>
+
+<p>
+<a name="1008382">
+<li>In the working directory, create a manifest file. This is an ASCII file listing all the files to be included in the archive. If you have one manifest for a directory, name the file "MANIFEST.MF" (all uppercase). If you have more than one, you can give them different names, and internally, they will be combined into a single manifest file named MANIFEST.MF. The first line in this file should contain this:
+</a>
+
+<A NAME="1008383">
+<PRE>&nbsp;&nbsp;&nbsp;Manifest-Version: 1.0</PRE></A></p><A NAME="1008384">
+If all the .CLASS and/or .JSB files in the jar are beans, you don't need to make a manifest file.<P></A><p>
+<a name="1008385">
+<li>Create one entry in the manifest file for each JavaScript component in the archive. Each entry must have two lines. The first line gives the name of the class and the second indicates if the class is a Java Bean. Case is significant in these names. For example, here is the entry for the Molecule applet bean: 
+</a>
+
+<A NAME="1008386">
+<PRE>&nbsp;&nbsp;&nbsp;Name: sunw/demo/molecule/Molecule.class</PRE></A><A NAME="1008387">
+<PRE>&nbsp;&nbsp;&nbsp;Java-Bean: True</PRE></A><p>
+<a name="1008388">
+<li>Make sure the JDK1.1 bin directory is in your PATH so you can execute the "jar" command.
+</a>
+
+<p>
+<a name="1008389">
+<li>To create a JAR file, use the command:
+</a>
+
+<A NAME="1008390">
+<PRE>&nbsp;&nbsp;&nbsp;jar cfm jar-name manifest-name bean-name1 bean-name2...</PRE></A></p><A NAME="1008391">
+For example to create a JAR file called Avogadro.jar to hold the Molecule class, use the following command:<P></A><A NAME="1008392">
+<PRE>&nbsp;&nbsp;&nbsp;jar cfm Avogadro.jar MANIFEST.MF sunw/demo/molecule/Molecule.class</PRE></A></p><A NAME="1008393">
+If you did not need to create a manifest file in step 3, then the command to create a JAR file takes the form:<P></A><A NAME="1008394">
+<PRE>&nbsp;&nbsp;&nbsp;jar cfm jar-name bean-name..</PRE></A></ol>
+<A NAME="1008395">
+If this command executes successfully, you should now have a JAR file containing your JavaScript components. You can use the JAR file to import the components into a Visual JavaScript palette for testing and use.<P></A>
+<A NAME="1008396">
+To examine the contents of a JAR file, you can execute the following command:<P></A>
+<A NAME="1008397">
+<PRE>&nbsp;&nbsp;&nbsp;jar tf jar-name</PRE></A>
+<A NAME="Head2;"></A>
+<A NAME="1007865">
+<H3> Restrictions</H3>
+</A>
+
+<A NAME="1007867">
+In Visual JavaScript PR2 and Communicator 4.01, there are some restrictions on developing and using Java Beans. The following list describes these restrictions.<P></A>
+<ul><P>
+<A NAME="1007869">
+<LI><b>JDK 1.1x APIs not supported by Navigator cannot be used</b>. These include the 1.1 versions of Java.AWT, Java.Applet, and the AWT 1.1 event model. While java.beans is present in the run-time classes, it is somewhat limited. Java Beans events are built upon the 1.1 delegation event model. System level events are not raised using this model, so Java Bean components that use this feature will not run. On the other hand, synthesized vents, such as PropertyChangeEvent can be triggered by Java Bean components in this environment. In order to assure run time compatibility, use JDK 1.02 to compile Java Beans components you expect to use with Visual JavaScript. A zip file called jdk10Fix.zip is provided in this CDK. It enables you to compile Java Bean components that will run under Navigator 4.0x.</LI>
+</A><P>
+<A NAME="1007876">
+<LI><b>Serialized JavaBeans (.SER) are not supported in JAR files.</b></LI>
+</A><P>
+<A NAME="1007877">
+<LI><b>Automatic introspection is not supported in Visual JavaScript PR2. </b>Java Beans components must, therefore, provide a BeanInfo. If null is returned for the BeanInfo getEventSetDescriptors(), getPropertyDescriptors(), or getMethodDescriptors() methods, Visual JavaScript does not employ introspection to determine this metadata. Visual JavaScript does, however, employ reflection to find setter and getter methods in accordance with the Java Beans naming conventions if a property descriptor does not provide this information. </LI>
+</A></ul>
+<A NAME="Visual JavaScript Standard Bean Interfaces"></A>
+<A NAME="1007882">
+<H2> Visual JavaScript Standard Bean Interfaces</H2>
+</A>
+<A NAME="1007885">
+Visual JavaScript provides a set of simple Java Bean components that deliver database functionality. Two standard interfaces are used by these components, and any third party components that interact with them. The Java Bean components provided with Visual JavaScript are the Row interface, and the Table interface. These interfaces use standard Java Bean conventions, and are designed to work in conjunction with the Java Bean PropertyChange mechanisms. These interfaces define a protocol that is bidirectional and that allows Java and JavaScript components which implement them to be easily connected on an HTML page using Visual JavaScript. <P></A>
+<A NAME="1007891">
+The Row interface is used to define and transfer a set of name/value pairs, such as one row of a database table. This interface could be used, for example to connect a cursor object with a form object that displays one row of data at a time. The interface has two parts: one to specify the number of columns, their names and types; and another to manage the changing and transferring of data. <P></A>
+<A NAME="1007895">
+The Table interface is used by two components to exchange an entire collection of data. For example, a cursor and a spreadsheet component could use the Table interface to exchange data. <P></A>
+<A NAME="1007897">
+These interfaces, and various components that implement them (JavaDummyCursor, JavaForm, DummyCursor, TableApplet and ClientCursor) are provided as examples in the CDK's netscape.peas directory. <P></A>
+<blockquote><b>NOTE: </b><a name="1008544">
+There are not different interfaces for data providers and data consumers.The same 
+interface is used to send and receive data. This reduces the number of interfaces, adapters 
+and support classes in the system.
+</blockquote>
+</a>
+
+<A NAME="Head3;"></A>
+<A NAME="1007902">
+<H4> Data Contexts</H4>
+</A>
+
+<A NAME="1007903">
+Even though the same interface is used for receiving and sending data, the Row and Table interfaces behave differently depending on their roles. re are different roles which components using the Row and Table interfaces assume. In addition to the sender and receiver roles, each of these interfaces acts in a data context, either as a consumer of data, or a provider of data. Data context refers to the number and names of available columns, the number of rows, the current row, and the numbering of those rows. If two components are connected using the Row or Table event, one must provide the data context, and the other consumes it.<P></A>
+<A NAME="1007909">
+For example, assume that a cursor is connected to a spreadsheet component, and that the spreadsheet component is also connected to a form component. The cursor is the data context provider, and the spreadsheet is the data context consumer. By connecting to the cursor, the spreadsheet inherits its data context, which it in turn provides to the form. Note that the spreadsheet is both a consumer and provider, and that a component's role in terms of data context has nothing to do with the direction of the data transfer. <P></A>
+
+<A NAME="Head3;"></A>
+<A NAME="1007914">
+<H4> Support Classes</H4>
+</A>
+
+<A NAME="1007915">
+Two Java classes, RowSupport and TableSupport are provided as support for the Row and Table interface components. These classes make it easy to implement the Row and Table interfaces in a Java Bean component. The classes are similar in nature to Java Bean adapters, but have slightly different uses. <P></A>
+<A NAME="1007918">
+The classes are generic support classes that are used by the JavaDummyCursor and JavaForm examples. Like the PropertyChangeSupport class in the BDK, they can be used as members to which Row and Table methods may be delegated. It is also possible to extend these classes, provided of course that the Java Bean does not already extend some other class.<P></A>
+<A NAME="1007923">
+An additional use of these classes is to server as helper objects for JavaScript components. In order to connect to Java Objects, the DummyCursor JavaScript object employs an instance of RowSupport (created by using the JavaScript new operator) to hold its current row's data, and to manage the event interactions with Java objects. Without such an object, such a connection would not be possible.<P></A>
+
+<P><HR>
+<a href="3_jscomp.htm">[Previous]</a> <a href="9_jsbref.htm">[Next]</a> <a href="contents.htm">[TOC]</a> <a href="9_jsbref.htm">[Index]</a>
+<P ALIGN=right>
+
+<FONT SIZE=-2><I>Last Updated:  07/08/97  10:46:17
+</I></FONT>
+
+<HR SIZE=4>
+
+<P> <CENTER> Copyright © 1997 
+<A HREF="http://home.netscape.com/misc/contact_info.html"
+TARGET=_top>Netscape Communications Corporation</A></FONT>
+</CENTER>
+<P>
+<P>
+</BODY>
+</HTML>
+
+

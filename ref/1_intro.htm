@@ -1,0 +1,121 @@
+<html><head><title>Introduction</title></head>
+<body bgcolor="#FFFFFF">
+<a href="contents.htm">[Previous]</a> <a href="3_jscomp.htm">[Next]</a> <a href="contents.htm">[TOC]</a> <a href="9_jsbref.htm">[Index]</a>
+<HR>
+<A NAME="1001595">
+<P></A><center><H1>Chapter 1<br><A NAME="1005523">
+Introduction</H1>
+</A></center>
+
+<A NAME="Introduction"></A>
+<A NAME="1005553">
+<H2> Introduction</H2>
+</A>
+<A NAME="1007180">
+The Visual JavaScript Component Developer's Kit (CDK) describes how to create, tailor, package, and import Netscape ONE components for use in Visual JavaScript. A Netscape ONE component adheres to the JavaSoft Bean specification, and can be a:<P></A>
+<ul><P>
+<A NAME="1007465">
+<LI>Java Bean component, coded in Java and supplied with a BeanInfo class.</LI>
+</A><P>
+<A NAME="1007474">
+<LI>JavaScript component, coded as a JavaScript object, complete with properties, events, and methods, that is embedded in a JavaScript Bean (JSB) file.</LI>
+</A><P>
+<A NAME="1007490">
+<LI>CORBA component, accessed through a CORBA-compliant Object Request Broker (ORB).</LI>
+</A><P>
+<A NAME="1007491">
+<LI>Native component plug-in, such as the multi-media player in Communicator 4.0.</LI>
+</A><P>
+<A NAME="1007496">
+<LI>BeanConnect program, which encapsulates and controls multiple Java objects within a single execution space.</LI>
+</A></ul><A NAME="1007497">
+To the end user of a Visual JavaScript application, the originating source of a component does not matter. Once incorporated, all components function transparently. Visual JavaScript developers, on the other hand, must either create new components, or use existing components, and package them for use in their applications. Developers can also create new components (or use existing ones) to add to the Visual JavaScript palette at design-time to aid in application development. The CDK describes the steps a developer must take to incorporate Netscape ONE components into Visual JavaScript.<P></A>
+
+<A NAME="Head2;"></A>
+<A NAME="1007504">
+<H3> Where To Find Information</H3>
+</A>
+
+<A NAME="1007744">
+The CDK is divided into the following sections:<P></A>
+<A NAME="1007791">
+<P><B></B>
+<TABLE BORDER="2">
+<tr><th valign=baseline align=left><b><A NAME="1007757">
+<B>Section
+</B></A></B><th valign=baseline align=left><b><A NAME="1007759">
+<B>Contents
+</B></A></B>
+<tr><td valign=baseline align=left><A NAME="1007765">
+Working with JavaScript Components.</A></p><td valign=baseline align=left><A NAME="1007767">
+Describes how to create and incorporate JavaScript components in Visual JavaScript. Provides examples and a reference for the JSB file structure.</A></p>
+<tr><td valign=baseline align=left><A NAME="1007769">
+Working with Java Beans</A></p><td valign=baseline align=left><A NAME="1007771">
+Describes how to incorporate and access Java Beans in Visual JavaScript. Not immediately available for initial PR2 release.</A></p>
+<tr><td valign=baseline align=left><A NAME="1007773">
+Working with CORBA Components</A></p><td valign=baseline align=left><A NAME="1007775">
+Describes how to incorporate CORBA-compliant components in Visual JavaScript. Not available for PR2 release.</A></p>
+<tr><td valign=baseline align=left><A NAME="1007777">
+Working with Plug-ins</A></p><td valign=baseline align=left><A NAME="1007779">
+Describes how to incorporate and interact with plug-in components, such as the multi-media player in Netscape Communicator 4.01. Not available for PR2 release.</A></p>
+<tr><td valign=baseline align=left><A NAME="1007781">
+Working with BeanConnect Programs</A></p><td valign=baseline align=left><A NAME="1007783">
+Describes how to use BeanConnect technology in Visual JavaScript. Not immediately available for initial PR2 release.</A></p>
+<tr><td valign=baseline align=left><A NAME="1007785">
+Importing Components</A></p><td valign=baseline align=left><A NAME="1007787">
+Describes how to package Netscape ONE components into JAR files and import them into the Visual JavaScript palette for design-time access when building applications.</A></p>
+<tr><td valign=baseline align=left><A NAME="1007808">
+JSB File Structure Reference</A></p><td valign=baseline align=left><A NAME="1007810">
+Provides a syntax reference for the JSB file structure used to create JavaScript components.</A></p>
+
+</TABLE>
+<TABLE>
+<tr><td>
+</TABLE>
+<P></A>
+<A NAME="1007796">
+Each of these sections contains links, as appropriate, to related documentation.<P></A>
+
+<A NAME="Head2;"></A>
+<A NAME="1007752">
+<H3> What You Should Already Know</H3>
+</A>
+
+<A NAME="1007753">
+The CDK assumes developers are familiar with object-oriented, event-driven programming. It also assumes familiarity with the Java Beans component model, and the implementation of component properties, events, and methods. All Netscape ONE component development is based on the Java Beans component model, regardless of where a component is first implemented.<P></A>
+<A NAME="1007524">
+If you are developing Java objects, components, or BeanConnect programs for use in Visual JavaScript, the CDK assumes you are familiar with Java programming. If you are creating JavaScript components, the CDK builds on your knowledge of JavaScript. If you are implementing CORBA components, the CDK expects that you are familiar with CORBA requirements and IIOP.<P></A>
+
+<A NAME="Head2;"></A>
+<A NAME="1007537">
+<H3> Tools You Need</H3>
+</A>
+
+<A NAME="1007505">
+To develop and test Visual JavaScript applications, you need Visual JavaScript, PR2 and a text editor. To develop, test, and deploy components for use in the Visual JavaScript IDE and your Visual JavaScript applications, you need the CDK. To debug your components and applications, you need the Visual JavaScript debugger.<P></A>
+<A NAME="1007216">
+To develop Java components, you need the Java <a HREF="http://splash.javasoft.com/beans/bdk_download.html" TARGET="_blank">Beans Developer Kit (BDK)</a> from Sun. If you want to develop components with the Netscape <a HREF="http://developer.netscape.com/library/ifc/downloads/downloads.html" TARGET="_blank">Internet Foundation Classes (IFC)</a>, you must get IFC from Netscape. In addition, you must have a Java development tool; at least Sun's <a HREF="http://www.javasoft.com/products/JDK/1.1/" TARGET="_blank">JDK 1.1</a>. You will also probably want to use a Java development tool such as <a HREF="http://developer.netscape.com/library/tools/core/java/Symantec/symantec.html" TARGET="_blank">Symantec Cafe or Visual Cafe.</a><P></A>
+<A NAME="1005576">
+To test client components at run-time, you need Netscape Communicator version 4.01. To test server components at run-time, you need Enterprise Server 3.0.<P></A>
+<A NAME="1005636">
+<P></A>
+
+<P><HR>
+<a href="contents.htm">[Previous]</a> <a href="3_jscomp.htm">[Next]</a> <a href="contents.htm">[TOC]</a> <a href="9_jsbref.htm">[Index]</a>
+<P ALIGN=right>
+
+<FONT SIZE=-2><I>Last Updated:  07/08/97  10:46:13
+</I></FONT>
+
+<HR SIZE=4>
+
+<P> <CENTER> Copyright © 1997 
+<A HREF="http://home.netscape.com/misc/contact_info.html"
+TARGET=_top>Netscape Communications Corporation</A></FONT>
+</CENTER>
+<P>
+<P>
+</BODY>
+</HTML>
+
+
