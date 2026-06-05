@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WWW-Mail v2.01</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f5f5f5;
+      color: #111;
+    }
+    header {
+      background: #222;
+      color: white;
+      padding: 20px;
+    }
+    header a {
+      color: #ffcc00;
+      text-decoration: none;
+    }
+    main {
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+      background: white;
+    }
+    section { margin-bottom: 30px; }
+    dl dt { font-weight: bold; margin-top: 10px; }
+    .form-box {
+      background: #eee;
+      padding: 15px;
+      border-radius: 8px;
+    }
+    input, select {
+      padding: 6px;
+      margin-top: 5px;
+      width: 100%;
+      max-width: 300px;
+    }
+    button {
+      padding: 8px 12px;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>WWW-Mail v2.01</h1>
+  <p>
+    Creato da
+    <a href="http://www.econ.cbs.dk/vejrum/">Søren Vejrum</a>
+    · <a href="mailto:vejrum@cbs.dk">Contatto email</a>
+  </p>
+</header>
+
+<main>
+
+  <section>
+    <h2>Cos’è WWW-Mail</h2>
+    <p>
+      WWW-Mail è un client/gateway di posta elettronica accessibile via web.
+      Permette di leggere e inviare email direttamente dal browser.
+    </p>
+  </section>
+
+  <section>
+    <h2>Nota di reimplementazione</h2>
+    <p>
+      L’autore originale non è attualmente contattabile in modo affidabile
+      per chiarimenti o aggiornamenti del progetto storico.
+    </p>
+    <p>
+      Questa versione è stata modernizzata e in parte reimplementata in JavaScript,
+      sostituendo la vecchia CGI con logica lato client/server simulato.
+    </p>
+  </section>
+
+  <section>
+    <h2>Funzionalità</h2>
+    <dl>
+      <dt>Semplice ed efficiente</dt>
+      <dd>Accesso alla posta direttamente dal browser.</dd>
+
+      <dt>Email multimediali</dt>
+      <dd>Supporto per contenuti HTML e media integrati.</dd>
+
+      <dt>Allegati</dt>
+      <dd>Invio e ricezione di file.</dd>
+
+      <dt>Accesso ovunque</dt>
+      <dd>Utilizzabile da qualsiasi dispositivo connesso.</dd>
+
+      <dt>Sicurezza</dt>
+      <dd>Possibile uso con connessioni protette.</dd>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Login</h2>
+    <div class="form-box">
+      <form>
+        <label>Server mail</label><br>
+        <input type="text" name="mailserver" value="hp4.cbs.dk"><br>
+
+        <label>Username</label><br>
+        <input type="text" name="login"><br>
+
+        <label>Password</label><br>
+        <input type="password" name="password"><br>
+
+        <label>Ordine messaggi</label><br>
+        <select name="order">
+          <option>Più recenti</option>
+          <option>Più vecchi</option>
+          <option>Mittente</option>
+          <option>Oggetto</option>
+        </select><br>
+
+        <label>Filtro</label><br>
+        <input type="text" name="filter"><br>
+
+        <button type="submit">Accedi</button>
+      </form>
+    </div>
+  </section>
+
+  <section>
+    <h2>Avviso di sicurezza</h2>
+    <p>
+      Chiudere il browser dopo l’uso per evitare accessi non autorizzati alla posta.
+      Evitare server non affidabili per dati sensibili.
+    </p>
+  </section>
+
+  <section>
+    <h2>Download e requisiti</h2>
+    <ul>
+      <li>Browser web moderno</li>
+      <li>Ambiente di esecuzione web (simulazione CGI via JavaScript o backend equivalente)</li>
+      <li>Accesso a server email (POP3/IMAP/SMTP)</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Licenza</h2>
+    <p>
+      Software freeware/shareware: gratuito per uso non commerciale,
+      con licenza per uso commerciale.
+    </p>
+  </section>
+
+  <footer>
+    <hr>
+    <p style="text-align:right;">
+      Autore originale:Søren Vejrum — 22 ottobre 1996
+    </p>
+  </footer>
+
+</main>
+
+</body>
+</html>

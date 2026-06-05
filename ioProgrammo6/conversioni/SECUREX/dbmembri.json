@@ -1,0 +1,19 @@
+{
+  "utenti": [
+    {
+      "nome": "valerio",
+      "pass": "spike",
+      "IDMembri": 1
+    },
+    {
+      "nome": "adriano",
+      "pass": "alita",
+      "IDMembri": 2
+    },
+    {
+      "nome": "rossella",
+      "pass": "nano",
+      "IDMembri": 3
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Members Only</title>
+</head>
+
+<body onload="checkSession()">
+
+<div id="content"></div>
+
+<script>
+let globalState = {
+    numMembriConn: 0
+};
+
+function checkSession() {
+
+    const session = JSON.parse(
+        sessionStorage.getItem("session")
+    );
+
+    if (!session) {
+        window.location.href = "notMember.html";
+        return;
+    }
+
+    const content = document.getElementById("content");
+
+    let html = `
+        Benvenuto ${session.nome}.<br>
+    `;
+
+    if ((globalState.numMembriConn - 1) === 0) {
+
+        html += `
+            Non ci sono altri membri connessi.<br>
+        `;
+
+    } else {
+
+        html += `
+            Ci sono ${globalState.numMembriConn - 1} membri connessi oltre a te.<br>
+            Se supererai i ${session.timeout} minuti di inattività
+            verrai automaticamente disconnesso.<br>
+        `;
+    }
+
+    html += `
+        <br>
+        <a href="#" onclick="logout()">
+            Clicca qui
+        </a>
+        per abandonare la sessione corrente.
+    `;
+
+    content.innerHTML = html;
+}
+
+function logout() {
+
+    globalState.numMembriConn--;
+
+    sessionStorage.removeItem("session");
+
+    window.location.href = "notMember.html";
+}
+</script>
+
+</body>
+</html>

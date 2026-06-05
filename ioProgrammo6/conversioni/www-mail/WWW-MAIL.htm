@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WWW-Mail Revival</title>
+
+<style>
+    body{
+        margin:0;
+        padding:40px;
+        background:#f4f4f4;
+        color:#222;
+        font-family:Arial, Helvetica, sans-serif;
+    }
+
+    .container{
+        max-width:900px;
+        margin:auto;
+        background:#fff;
+        border-radius:12px;
+        padding:30px;
+        box-shadow:0 10px 30px rgba(0,0,0,.12);
+    }
+
+    h1{
+        margin-top:0;
+        color:#cc0000;
+    }
+
+    .subtitle{
+        color:#666;
+        margin-bottom:25px;
+    }
+
+    form{
+        display:grid;
+        gap:20px;
+    }
+
+    .toolbar{
+        display:flex;
+        flex-wrap:wrap;
+        gap:12px;
+        align-items:center;
+    }
+
+    .grid{
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+        gap:20px;
+    }
+
+    label{
+        display:block;
+        font-weight:bold;
+        margin-bottom:8px;
+    }
+
+    input,
+    select{
+        width:100%;
+        padding:10px;
+        border:1px solid #ccc;
+        border-radius:8px;
+        font-size:14px;
+        box-sizing:border-box;
+    }
+
+    button{
+        padding:10px 18px;
+        border:none;
+        border-radius:8px;
+        cursor:pointer;
+        font-weight:bold;
+    }
+
+    .primary{
+        background:#cc0000;
+        color:white;
+    }
+
+    .secondary{
+        background:#444;
+        color:white;
+    }
+
+    .warning{
+        margin-top:35px;
+        padding:20px;
+        background:#fff3cd;
+        border-left:6px solid #ff9800;
+        border-radius:8px;
+    }
+
+    code{
+        background:#eee;
+        padding:2px 6px;
+        border-radius:4px;
+    }
+
+    a{
+        color:#cc0000;
+        text-decoration:none;
+    }
+
+    a:hover{
+        text-decoration:underline;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📬 WWW-Mail Revival</h1>
+
+    <p class="subtitle">
+        Interfaccia ispirata al vecchio WWW-Mail v2.01 (1994–1996),
+        aggiornata per browser moderni.
+    </p>
+
+    <form action="./mail.js" method="POST">
+
+        <div class="toolbar">
+
+            <button type="submit" name="new" class="primary">
+                Nuovo messaggio
+            </button>
+
+            <button type="submit" name="read" class="secondary">
+                Apri mailbox
+            </button>
+
+            <div>
+                <label for="order">Ordine</label>
+                <select name="order" id="order">
+                    <option selected>Newest</option>
+                    <option>Oldest</option>
+                    <option>Sender</option>
+                    <option>Subject</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="filter">Filtro</label>
+                <input
+                    type="text"
+                    id="filter"
+                    name="filter"
+                    placeholder="Cerca..."
+                >
+            </div>
+
+        </div>
+
+        <div class="grid">
+
+            <div>
+                <label for="mailserver">Mail server</label>
+                <input
+                    type="text"
+                    id="mailserver"
+                    name="mailserver"
+                    value="mail.example.com"
+                >
+            </div>
+
+            <div>
+                <label for="login">Username</label>
+                <input
+                    type="text"
+                    id="login"
+                    name="login"
+                    autocomplete="username"
+                >
+            </div>
+
+            <div>
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    autocomplete="current-password"
+                >
+            </div>
+
+        </div>
+
+    </form>
+
+    <div class="warning">
+
+        <h2>⚠ Sicurezza</h2>
+
+        <p>
+            Questa pagina è una reinterpretazione moderna di un vecchio
+            client mail web anni ’90.
+        </p>
+
+        <p>
+            Evita di inviare credenziali reali tramite connessioni non sicure.
+            Usa sempre <code>HTTPS</code>.
+        </p>
+
+        <p>
+            I vecchi sistemi basati su <code>HTTP</code>, <code>FTP</code>
+            e <code>Telnet</code> erano molto più esposti rispetto agli
+            standard moderni.
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+</html>

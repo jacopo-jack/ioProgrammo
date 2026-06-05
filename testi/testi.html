@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>i programmi nelle riviste</title>
+<style type="text/css">
+body{margin:0;padding:20px;background:#bfbfbf;font-family:"Times New Roman", serif;color:black;}
+
+        h1{
+            text-align:center;
+            font-size:48px;
+            margin-bottom:10px;
+            text-shadow:2px 2px #ffffff;
+        }
+
+        .banner span{
+            margin:20px auto;
+            padding:10px;
+            border:3px ridge white;
+            background:black;
+            color:lime;
+            text-align:center;
+            font-weight:bold;
+            overflow:hidden;
+            white-space:nowrap;
+            display:inline-block;
+            padding-left:100%;
+            animation:scrollText 12s linear infinite;
+        }
+
+        @keyframes scrollText{
+            from{
+                transform:translateX(0);
+            }
+
+            to{
+                transform:translateX(-100%);
+            }
+        }
+        main{
+            margin-bottom:30px;
+            padding:20px;
+            border:4px ridge #ffffff;
+            background:#d6d6d6;
+        }
+
+        a{
+            color:blue;
+            text-decoration:underline;
+            font-weight:bold;
+        }
+        a:hover{
+            color:red;
+        }
+        /* ===== ARTICOLI ===== */
+        #articles a{
+            text-align:center;
+            display:inline-block;
+            padding:12px 24px;
+            background:#efefef;
+            border:3px outset white;
+            font-size:24px;
+        }
+        #articles a:active{
+            border:3px inset white;
+        }
+
+        /* ===== SOFTWARE ===== */
+
+        #programs{
+            display:grid;
+            grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
+            gap:25px;
+        }
+
+        .program-box{
+            background:#dadada;
+            border:4px outset white;
+            padding:15px;
+            text-align:center;
+        }
+
+        .program-box:active{
+            border:4px inset white;
+        }
+
+        .program-box img{
+            width:100%;
+            height:180px;
+            object-fit:cover;
+            border:2px solid black;
+            background:white;
+        }
+
+        .program-box a{
+            display:block;
+            margin-top:12px;
+            font-size:26px;
+        }
+
+    </style>
+</head>
+<body>
+    <main>
+        <section>
+            <a href="../index.html" target="_self">Home</a>
+            <a href="testi/ioProgrammo6/contenuto.html" target="_self">ioProgrammo6</a>
+            <a href="testi/ioProgrammo7/contenuto.html" target="_self">ioProgrammo7</a>
+            <a href="testi/ioProgrammo8/contenuto.html" target="_self">ioProgrammo8</a>
+            <a href="#" id="nextDB" target="_self">Prossimi numeri</a>
+        </section>
+    </main>
+</body>
+</html>

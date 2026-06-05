@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authentication</title>
+</head>
+
+<body onload="isMember()">
+    <form action="server.html" method="post"></form>
+</body>
+
+<script>
+let globalState = {
+    numMembriConn: 0
+};
+
+function isMember() {
+    const uname = prompt("username:");
+    const pass = prompt("password:");
+
+    const db = fetch("ioProgrammo6/conversioni/SECUREX/dbmembri.json")
+        .then(r => r.json());
+
+    const user = db.utenti.find(u =>
+        u.nome === uname && u.pass === pass
+    );
+
+    if (!user) {
+        window.location.href = "notMember.html";
+        
+    }
+
+    globalState.numMembriConn++;
+
+    window.location.href = "membersOnly.html";
+}
+</script>
+</html>
